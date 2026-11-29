@@ -64,10 +64,10 @@ chat.
 
 </td></tr></table>
 
-- **Where we talk:** TODO: a chat, a call, in person
-- **How quickly we answer a teammate:** TODO:
-- **When and how long we meet:** TODO:
-- **Where we write down what we agreed:** TODO:
+- **Where we talk:** one team group chat for everything about the project; a call when something is hard to explain in text
+- **How quickly we answer a teammate:** within one working day
+- **When and how long we meet:** 30 minutes once a week, online, and right after a hand-in comes back with something missing
+- **Where we write down what we agreed:** three lines of notes in the group chat after each meeting; decisions about the site go into `docs/decisions/`
 
 ## How we decide
 
@@ -81,10 +81,10 @@ team. If we cannot agree in one meeting, the role holder decides and writes a de
 
 </td></tr></table>
 
-- **What a role holder decides alone:** TODO:
-- **What needs the pair:** TODO:
-- **What needs the whole team:** TODO:
-- **How we settle a disagreement, and when we write a decision record:** TODO:
+- **What a role holder decides alone:** how the work inside their role is done, as long as it keeps to the brief and the requirements
+- **What needs the pair:** the steps and the words of their user task, and every change to the content model (the content-model pair)
+- **What needs the whole team:** the topic, the two user tasks and which one is primary, the brief, and sharing the roles or the work again
+- **How we settle a disagreement, and when we write a decision record:** we talk it through in one meeting; if we still disagree, the role holder decides and writes a decision record in `docs/decisions/` that says why
 
 ## When a pull request is done
 
@@ -109,7 +109,7 @@ The author of a pull request merges it when all of this is true:
 
 We ask a teammate for a review when the author is not sure of a change.
 
-TODO: keep this list or change it, add your own rules, then delete this line.
+Our own rule: a change to the booking form is tried once with a full court slot on its preview before it is merged, because a full slot must never accept a booking.
 
 ## The AI note
 
@@ -129,7 +129,7 @@ Every pull request has the section *AI note: what I asked AI, and what I checked
 heading. The note is one or two lines and has two parts: *What I asked AI* and *What I checked*. When
 no AI tool was used, the note says "No AI used".
 
-- **How we check what an AI tool wrote before we use it:** TODO:
+- **How we check what an AI tool wrote before we use it:** we ask for one bounded change, read the diff before we commit, and try the change ourselves on the laptop and on the preview; an explanation from the AI is not a check
 
 ## When someone stops contributing
 
@@ -145,9 +145,9 @@ and update this agreement.
 
 </td></tr></table>
 
-- **What counts as stopping for us:** TODO: for example no answer for a number of days, or a task left open after its date
-- **What the pair does first:** TODO:
-- **What the whole team does next:** TODO: with a new task and a date
+- **What counts as stopping for us:** no answer in the group chat for three working days, or a task left open a week after its agreed date
+- **What the pair does first:** the pair partner contacts the member directly and asks what they need to finish
+- **What the whole team does next:** at the next weekly meeting we agree a smaller task with a new date; if it happens a second time, we share that member's tasks out again
 - **How we record what happened:** We change this agreement when we share the roles or the work again.
 
 ## Agreed by
