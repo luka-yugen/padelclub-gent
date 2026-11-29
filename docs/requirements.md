@@ -15,6 +15,8 @@ your users, and has a check that passes or fails on the live site. Add a row per
 
 In a team, write under the title who wrote this document, by first name or GitHub username.
 
+Written by: Luka (first draft, for the whole team to review)
+
 <table width="100%"><tr></tr><tr><td>
 
 **Guidance.** Write one row per requirement. Cover both of your user tasks first, then accessibility,
@@ -44,5 +46,12 @@ is saved.
 
 | Id | Requirement | Serves | Check | Result |
 | --- | --- | --- | --- | --- |
-| R1 | TODO: who can do what, under which condition | TODO: the task or the need behind it | TODO: on the live site, what someone does, and what they must see | TODO: "passed" with the date you checked, or "not yet" with what is missing |
-| R2 | TODO: | TODO: | TODO: | TODO: |
+| R1 | A player can book a free court for one hour with a name and an e-mail address, without an account, and then sees a confirmation that the booking is saved. | Booking a court. A player: "I want to know for sure that we have a court before I tell my three friends." Evidence: to collect, by asking five padel players. | On a court's page, choose a free hour, fill in a made-up name and an e-mail address ending in .example, and choose Book. The confirmation page shows the court and the hour and says the booking is saved; the booking is listed in /admin. | not yet: built for hand-in 2 |
+| R2 | When a court hour is already booked, the form saves no second booking and tells the player to choose another hour, keeping what they typed. | The club manager: "A court booked twice costs a whole evening for eight people." Evidence: to collect, by asking a real club manager how often this happened. | Book one hour of a court. Then try to book the same court and hour again: no second booking appears in /admin, and the form says the hour is taken and keeps the name and e-mail address. | not yet: built for hand-in 2 |
+| R3 | The confirmation appears only after the booking is stored. | Players must be able to trust the confirmation; same need as R1. | Open a court's address with /booked behind it, without booking: the page does not say that anything was saved. | not yet: built for hand-in 2 |
+| R4 | A player can add rackets or balls to rent to a booking, and the manager sees per booking what to have ready. | The manager needs to know before an hour starts how many rackets to put out. Evidence: to collect, by asking a club manager. | Book an hour with "Racket rental" and "Balls" ticked. In /admin the booking shows both; each of the two rental items lists the booking. | not yet: built for hand-in 2 |
+| R5 | A player can narrow the list of courts to indoor or outdoor courts, and can share that narrowed list with a link. | Finding a court. A player: "When it rains I only want to see the indoor courts." Evidence: to collect, by asking five padel players (see the brief). | On /courts choose Indoor: only indoor courts are listed. Copy the address, open it in a private window: the same narrowed list shows. | not yet: built for the final hand-in |
+| R6 | Each court's page shows whether it is indoor or outdoor, its price per hour and its next free hours. | Players choose a court on these three facts. Evidence: on Playtomic's club pages (see the brief) these come first. | Open each court's page: all three are shown, and the free hours match the time slots in /admin. | not yet: built for hand-in 2 |
+| R7 | A player can book a court using only a keyboard, and at a phone width of 390 px without scrolling sideways. | Every player must be able to book, also on a phone at the court or without a mouse. | In a private window, book a court using only Tab, Space and Enter, with the focus always visible. Then repeat at 390 px wide: no sideways scrolling, every field has a visible label. | not yet: built for hand-in 2 |
+| R8 | Only the club's editors can see a booking's name and e-mail address, and the privacy page says what is kept and for how long. | Players share personal data when they book; the club must keep it safe. | Open /api/bookings in a private window: no booking is shown. Open /privacy: it names the data kept with a booking and how long it is kept. | not yet: built for the final hand-in |
+| R9 | A court's page is usable quickly on a phone. | Players often book on the way to the club, on mobile data. | Run PageSpeed Insights on a court's page with Mobile: Largest Contentful Paint is 2.5 s or less. | not yet: built for the final hand-in |
