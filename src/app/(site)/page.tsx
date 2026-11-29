@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic'
 
 // The home page's picture, from the media library. To use another one, upload it in /admin and put
 // its file name here.
-const HOME_IMAGE = 'workshop-tools'
+const HOME_IMAGE = 'padel-court'
 
 export default async function HomePage() {
   const payload = await getPayload({ config })
