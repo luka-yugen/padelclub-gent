@@ -1,4 +1,4 @@
-# Where the starter's images come from
+# Where the site's images come from
 
 Both photos come from Wikimedia Commons. None shows a person. Each was resized to 1200 px wide (a JPEG, quality 78); nothing else was changed. When you use one, keep its line here: some licences require that you name the photographer and the licence.
 
@@ -8,7 +8,7 @@ When you replace them with images for your own site, use photos you are allowed 
 
 | File | Shows | Original | Photographer | Licence |
 | --- | --- | --- | --- | --- |
-| `workshop-tools.jpg` | A workshop wall of bicycle tools | [Bicycle repair tools, Bicycle Kitchen, Los Angeles.jpg](https://commons.wikimedia.org/wiki/File:Bicycle_repair_tools,_Bicycle_Kitchen,_Los_Angeles.jpg) | Downtowngal | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| `clinic-tools.jpg` | Hand tools and a patch kit laid out | [BicycleRepairTools.JPG](https://commons.wikimedia.org/wiki/File:BicycleRepairTools.JPG) | Gengiskanhg | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `padel-court.jpg` | An empty outdoor padel court | [Outdoor padel court Mariestad.jpg](https://commons.wikimedia.org/wiki/File:Outdoor_padel_court_Mariestad.jpg) | Ainali | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `padel-rackets.jpg` | Two padel rackets and two balls | [Padel rackets and balls.jpg](https://commons.wikimedia.org/wiki/File:Padel_rackets_and_balls.jpg) | Anton Gustafsson | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
 
-Retrieved on 4 October 2026 through the Wikimedia Commons API, which reported the licences above.
+Retrieved on 29 November 2026 through the Wikimedia Commons API, which reported the licences above.

@@ -2,12 +2,11 @@
 // menu straight to the page), the site's name, which always leads home, and the main menu (MainNav).
 // It does not stick to the top while scrolling, so it never covers what the user is reading.
 //
-// What to change for your own site: the little bicycle mark (any lucide-react icon:
-// https://lucide.dev/icons). The site's name is SITE_NAME in src/content/campus-cycle.ts; the menu's
+// What to change for your own site: the little padel racket mark (PadelRacket below; lucide-react has
+// no padel icon, so it is drawn here in the same style: https://lucide.dev/icons). The site's name is SITE_NAME in src/content/campus-cycle.ts; the menu's
 // links are in MainNav.tsx.
 import { headers } from 'next/headers'
 import Link from 'next/link'
-import { Bike } from 'lucide-react'
 import { getPayload } from 'payload'
 import { signOut } from '@/app/(site)/account/actions'
 import { Button } from '@/components/ui/button'
@@ -52,7 +51,7 @@ export async function Header() {
             className="flex min-h-11 items-center gap-3 font-heading text-xl font-black text-ink no-underline"
           >
             <span className="framed grid size-10 place-items-center rounded-control bg-yellow-tint [--offset-size:3px]">
-              <Bike aria-hidden="true" className="size-6" strokeWidth={2.25} />
+              <PadelRacket />
             </span>
             {SITE_NAME}
           </Link>
@@ -69,5 +68,19 @@ export async function Header() {
         </div>
       </header>
     </>
+  )
+}
+
+// A padel racket in lucide's style: a round face with holes and a short handle. Decorative only: the
+// link next to it already says the site's name.
+function PadelRacket() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round">
+      <ellipse cx="14" cy="9" rx="6.5" ry="6" />
+      <path d="M9.5 13.5 4 21" />
+      <circle cx="12" cy="7.5" r="0.6" fill="currentColor" />
+      <circle cx="16" cy="7.5" r="0.6" fill="currentColor" />
+      <circle cx="14" cy="11" r="0.6" fill="currentColor" />
+    </svg>
   )
 }

@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic'
 
 // The clinic's picture, from the media library (the seed uploads it). To use another one, upload it
 // in /admin and put its file name here.
-const CLINIC_IMAGE = 'clinic-tools'
+const CLINIC_IMAGE = 'padel-rackets'
 
 export const metadata: Metadata = {
   title: 'Courts',

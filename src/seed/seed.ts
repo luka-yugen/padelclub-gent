@@ -48,22 +48,22 @@ const IMAGES_FOLDER = fileURLToPath(new URL('./images/', import.meta.url))
 const IMAGES = [
   // The home page's picture.
   {
-    filename: 'workshop-tools.jpg',
-    alt: 'A workshop wall full of bicycle tools: spanners, pliers and other tools hanging above a workbench',
+    filename: 'padel-court.jpg',
+    alt: 'An empty outdoor padel court with a blue floor, glass walls and red fencing, on a lawn under a cloudy sky',
   },
   // The clinic page's picture: the clinic itself is not in the seed, but its photo is ready for it.
   {
-    filename: 'clinic-tools.jpg',
-    alt: 'Bicycle repair tools laid out on a table: an adjustable spanner, two tyre levers, Allen keys, sockets, a screwdriver and a patch kit',
+    filename: 'padel-rackets.jpg',
+    alt: 'Two padel rackets with holes in their faces, and two yellow balls between them, on a grey floor',
   },
 ] as const
 
 // Most of these licences ask that wherever the photo is used, it names the photo, the photographer and
 // the licence, with links where that is possible. The about page ends with these lines (the same facts
 // as src/seed/images/SOURCES.md).
-const CC_BY_SA_3 = {
-  licence: 'CC BY-SA 3.0',
-  licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
+const CC_BY_2 = {
+  licence: 'CC BY 2.0',
+  licenceUrl: 'https://creativecommons.org/licenses/by/2.0/',
 }
 const CC_BY_SA_4 = {
   licence: 'CC BY-SA 4.0',
@@ -71,16 +71,16 @@ const CC_BY_SA_4 = {
 }
 const PHOTO_CREDITS = [
   {
-    title: 'Bicycle repair tools, Bicycle Kitchen, Los Angeles.jpg',
-    page: 'https://commons.wikimedia.org/wiki/File:Bicycle_repair_tools,_Bicycle_Kitchen,_Los_Angeles.jpg',
-    photographer: 'Downtowngal',
+    title: 'Outdoor padel court Mariestad.jpg',
+    page: 'https://commons.wikimedia.org/wiki/File:Outdoor_padel_court_Mariestad.jpg',
+    photographer: 'Ainali',
     ...CC_BY_SA_4,
   },
   {
-    title: 'BicycleRepairTools.JPG',
-    page: 'https://commons.wikimedia.org/wiki/File:BicycleRepairTools.JPG',
-    photographer: 'Gengiskanhg',
-    ...CC_BY_SA_3,
+    title: 'Padel rackets and balls.jpg',
+    page: 'https://commons.wikimedia.org/wiki/File:Padel_rackets_and_balls.jpg',
+    photographer: 'Anton Gustafsson',
+    ...CC_BY_2,
   },
 ]
 
