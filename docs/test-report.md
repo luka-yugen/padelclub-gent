@@ -1,5 +1,7 @@
 # Test report
 
+Written by: Luka (first round; Nore leads the second round)
+
 What you learned by watching people use your site. It is read by whoever decides whether the site can
 go live, and later by whoever improves it.
 
@@ -35,13 +37,13 @@ library. Date of the test: 6 May 2026.
 
 </td></tr></table>
 
-- **Task:** TODO: the exact words you read to the person
-- **Who took part:** TODO: no name; say what they had seen of the site before
-- **Success:** TODO: what counts as success for the task
-- **Version of the site:** TODO:
-- **Device and browser:** TODO:
-- **Place:** TODO:
-- **Date of the test:** TODO: day, month and year
+- **Task:** "Book one of the outdoor courts for this Friday at 20:00, for you and three friends. You need two rackets. Use made-up details."
+- **Who took part:** nobody outside the team was watched. For the team, Luka's AI assistant (Claude) did the task in a fresh browser window with no log-in, reading only what the screen showed. It knew the site's code, so it is not a fresh user: this round finds problems on the screen, not problems of understanding. The second round is with a person outside the team.
+- **Success:** the booking for an outdoor court on Friday at 20:00 with two rackets is saved, without help, and the confirmation shows the court, the hour and the rackets.
+- **Version of the site:** the live site, https://padelclub-gent.vercel.app, at commit d1d96ab of main (after pull requests #6, #7 and #8).
+- **Device and browser:** a MacBook, with a Chromium browser set to phone size (390 by 844 px).
+- **Place:** at home, on Luka's laptop.
+- **Date of the test:** 1 December 2026
 
 ## What we saw
 
@@ -59,7 +61,10 @@ would ask; we watched one person.
 
 | # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
 | --- | --- | --- | --- |
-| 1 | TODO: | TODO: | TODO: |
+| 1 | On Court 3's page the 56 coming hours stood one under the other. After choosing Friday 4 December, 20:00, the tester scrolled about five screens past later hours (measured: 5.2 screens) before **Your name** came into view. | On a phone the list of hours is so long that the form looks like it has no end; a player may give up, or not find the fields. | Whether a real player would scroll on or give up; we watched no one outside the team. |
+| 2 | While typing the name, e-mail address and rackets, the chosen hour was out of sight; the tester saw which hour was booked only on the confirmation. | A player cannot check the chosen hour just before pressing **Book this hour**. | Whether players look back at all; the confirmation does show the hour. |
+| 3 | On the courts page the tester read all four cards to find the two outdoor courts. | With four courts this is short, but there is no way to show only outdoor courts. | This is our second task; it may matter more when the club has more courts. |
+| 4 | The booking was saved: the confirmation said "Booking saved", Court 3, Friday 4 December, 20:00, 2 rackets to rent. It took no help. | The primary task works end to end on the live site. | Nothing about this run; one run on one device. |
 
 ## What we changed, and the retest
 
@@ -79,10 +84,27 @@ and a child without asking.
 
 </td></tr></table>
 
-- **Finding:** TODO: the number of the finding in the table above
-- **Fixed or not fixed:** TODO: with the reason
-- **What we changed:** TODO:
-- **Pull request:** TODO: its number after a #
+- **Finding:** 1
+- **Fixed or not fixed:** fixed, because it is the most important: it stands between the player and the fields every booking needs.
+- **What we changed:** the hours are grouped per day under the day's name, two side by side on a phone and four on a laptop, and the second week opens with **Show later days**. At 390 px the distance from the first hour to **Your name** went from 6.3 screens to 1.6.
+- **Pull request:** #9
+
+- **Finding:** 2
+- **Fixed or not fixed:** not fixed yet: with #9 the chosen hour is much closer to the button. We look at it again in the retest; if the tester still cannot check the hour, we add a line above the button that repeats it.
+- **What we changed:** nothing yet.
+- **Pull request:** none yet
+
+- **Finding:** 3
+- **Fixed or not fixed:** not fixed in this round: it belongs to our second task, finding the courts that suit you. The filter for indoor or outdoor (requirement R5) is built for the final hand-in.
+- **What we changed:** nothing yet.
+- **Pull request:** none yet
+
+- **Finding:** 4
+- **Fixed or not fixed:** nothing to fix: the task succeeded.
+- **What we changed:** nothing.
+- **Pull request:** none
+
+**Retest:** planned before the final hand-in, by Nore with a person outside the team, on a real phone: the same task, after #9.
 
 ## The release check
 
@@ -99,9 +121,9 @@ see, and we fixed it. Decision: release, with one follow-up: a test with a scree
 
 </td></tr></table>
 
-- **Device and browser:** TODO:
-- **What we found with the keyboard only, and at phone width:** TODO:
-- **Our decision:** TODO: release, release with a named follow-up, or hold
+- **Device and browser:** Not run yet: the release check comes before the final team hand-in.
+- **What we found with the keyboard only, and at phone width:** Not run yet.
+- **Our decision:** Not run yet.
 
 ## Not tested yet
 
@@ -116,4 +138,7 @@ because of it. One or two rows are enough.
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| TODO: | TODO: |
+| A person outside the team | They may not understand words that we take for granted, such as "Free" and "Booked", or what happens with the rackets. |
+| A real phone and its own browser, with a touch screen | Tapping an hour in the grid may be harder than clicking; the number keyboard for rackets may behave differently. |
+| A screen reader | A user who relies on one may not hear the day with each hour, or may miss Show later days. |
+| Two players booking the same hour at the same moment | The starter's lock should save only one booking, but we did not try it on the live site. |
