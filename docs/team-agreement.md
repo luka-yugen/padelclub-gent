@@ -42,14 +42,14 @@ first task: reserve a seat at an event.
 
 | Role | Member | Works in a pair with |
 | --- | --- | --- |
-| Releases and repository | TODO: name | TODO: name |
-| Content model and data | TODO: name | TODO: name |
-| The informational task | TODO: name | TODO: name |
-| The transactional task | TODO: name | TODO: name |
-| Design and accessibility | TODO: name | TODO: name |
-| Research and testing | TODO: name | TODO: name |
+| Releases and repository | Luka | Driss |
+| Content model and data | Driss | Luka |
+| The informational task | Youssef | Luna |
+| The transactional task | Maxim | Nore |
+| Design and accessibility | Luna | Youssef |
+| Research and testing | Nore | Maxim |
 
-- **How we share the roles:** TODO: "As the course's default for our team size", or how you do it differently, and why
+- **How we share the roles:** As the course's default for our team size: six members, one role each, in three pairs. Each member chose their role in the course app on 1 December 2026. Nore (research and testing) pairs with the primary task, because that pair runs the first test; Luna (design and accessibility) pairs with the informational task.
 
 ## How we communicate
 
