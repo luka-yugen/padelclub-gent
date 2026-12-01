@@ -26,10 +26,17 @@ export function courtFacts({ setting, pricePerHour }: CourtFacts): string {
  * confirmation all use this, so a slot reads the same everywhere.
  */
 export function formatSlotTime(startsAt: string | Date): string {
-  const date = new Date(startsAt)
-  const day = new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, weekday: 'long', day: 'numeric', month: 'long' }).format(date)
-  const time = new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date)
-  return `${day}, ${time}`
+  return `${formatSlotDay(startsAt)}, ${formatSlotHour(startsAt)}`
+}
+
+/** The day of a court hour in Brussels: "Friday 4 December". */
+export function formatSlotDay(startsAt: string | Date): string {
+  return new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(startsAt))
+}
+
+/** The start of a court hour in Brussels: "20:00". */
+export function formatSlotHour(startsAt: string | Date): string {
+  return new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(startsAt))
 }
 
 /** Whether a court hour can still be booked, in words: "Free" or "Booked". One group books a whole hour. */
