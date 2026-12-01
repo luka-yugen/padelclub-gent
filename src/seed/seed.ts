@@ -107,7 +107,7 @@ export const PAGES = [
       { heading: 'Booking a court' },
       // No times here: the clinic's own page shows them from its record, once it is open.
       {
-        paragraph: 'Every court can be booked by the hour, by members and visitors alike. Choose a court, then a free hour on its page.',
+        paragraph: 'Every court can be booked by the hour, by members and visitors alike. Choose a court, then an available hour on its page.',
       },
       { heading: 'Where to find us' },
       // A link, not the address: the Contact page shows the place from the Site facts global.

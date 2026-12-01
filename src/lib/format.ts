@@ -39,9 +39,9 @@ export function formatSlotHour(startsAt: string | Date): string {
   return new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(startsAt))
 }
 
-/** Whether a court hour can still be booked, in words: "Free" or "Booked". One group books a whole hour. */
+/** Whether a court hour can still be booked, in words: "Available" or "Booked". One group books a whole hour. */
 export function placesLabel(placesLeft: number): string {
-  return placesLeft <= 0 ? 'Booked' : 'Free'
+  return placesLeft <= 0 ? 'Booked' : 'Available'
 }
 
 /**

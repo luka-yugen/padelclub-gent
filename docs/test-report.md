@@ -44,5 +44,5 @@ Written by: Luka (Nore does the second round)
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| A person outside the team | They may not understand "Free" and "Booked". |
+| A person outside the team | They may not understand "Available" and "Booked". |
 | A screen reader | The day of each hour may not be read out. |

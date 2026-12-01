@@ -1,6 +1,6 @@
 // What this is: the "Choose an hour" part of the booking form. The court's coming hours are grouped per
 // day, under the day's name, with several hours side by side: one radio button per hour, with its start
-// and whether it is Free or Booked. A booked hour stays in the list, so the player sees it exists, but it
+// and whether it is Available or Booked. A booked hour stays in the list, so the player sees it exists, but it
 // cannot be chosen, and it says "Booked" in words (not only in a colour).
 //
 // Why per day: in our first test (docs/test-report.md) the hours stood one under the other, and on a
@@ -71,7 +71,7 @@ export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
                   required
                 />
                 <span className="grid leading-tight">
-                  {/* The day is read out with each hour, so a screen reader hears "Friday 4 December, 20:00, Free". */}
+                  {/* The day is read out with each hour, so a screen reader hears "Friday 4 December, 20:00, Available". */}
                   <span className="font-semibold"><span className="sr-only">{day}, </span>{slot.hour}</span>
                   <span className={full ? 'text-sm font-semibold' : 'text-sm text-ink-soft'}>{placesLabel(slot.placesLeft)}</span>
                 </span>
