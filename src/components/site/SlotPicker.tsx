@@ -32,7 +32,7 @@ export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
     // focus onto the group (Tab never stops on it); the next Tab then reaches the first open slot.
     <fieldset id="timeSlot" tabIndex={-1} aria-describedby={error ? 'timeSlot-error' : undefined} className="grid min-w-0 scroll-mt-6 gap-3">
       <legend className="mb-3 text-base font-semibold">
-        Choose a time <span className="font-normal text-ink-soft">(required)</span>
+        Choose an hour <span className="font-normal text-ink-soft">(required)</span>
       </legend>
       {error && <FieldError id="timeSlot-error">{error}</FieldError>}
       <ul className="grid gap-3 sm:grid-cols-2">
@@ -48,7 +48,7 @@ export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
                   // The keyboard is on this slot: the whole card gets the focus ring.
                   'has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus has-focus-visible:outline-solid',
                   error && 'border-2 bg-error-wash',
-                  // A full slot: quieter than the open ones (dashed frame, grey text), and "Full" in words.
+                  // A booked hour: quieter than the free ones (dashed frame, grey text), and "Booked" in words.
                   'has-disabled:cursor-not-allowed has-disabled:border-dashed has-disabled:bg-canvas has-disabled:text-ink-soft',
                 )}
               >

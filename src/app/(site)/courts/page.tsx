@@ -1,13 +1,12 @@
-// The repair clinic's list page, where the menu's "Repair clinic" link goes. It lists every clinic
-// with a link to its own page. Until an editor adds a clinic in /admin, it says so honestly and
-// explains what the clinic will be, instead of showing an empty page.
+// The courts' list page, where the menu's "Courts" link goes. It lists every court with a link to its
+// own page. Until an editor adds a court in /admin, it says so honestly instead of showing an empty page.
 import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
 import { FramedCard } from '@/components/site/FramedCard'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
-import { formatWhen, imageFrom } from '@/lib/format'
+import { courtFacts, imageFrom } from '@/lib/format'
 import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
@@ -23,8 +22,8 @@ export const metadata: Metadata = {
 
 export default async function ClinicsPage() {
   const payload = await getPayload({ config })
-  // Newest first: the clinic added last is usually the one that is on now.
-  const clinics = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 20 })).docs
+  // In the order of their names: Court 1, Court 2, and so on.
+  const clinics = (await payload.find({ collection: 'clinics', sort: 'name', depth: 0, limit: 20, joins: false })).docs
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: CLINIC_IMAGE } }, limit: 1 })).docs[0]
 
   return (
@@ -43,10 +42,10 @@ export default async function ClinicsPage() {
         <ul className="grid max-w-3xl gap-block">
           {clinics.map((clinic) => (
             <li key={clinic.id} className="grid">
-              <FramedCard title={clinic.name} href={`/clinics/${clinic.slug}`} accent="coral" headingLevel="h2">
-                <p className="font-semibold">{formatWhen(clinic)}</p>
+              <FramedCard title={clinic.name} href={`/courts/${clinic.slug}`} accent="coral" headingLevel="h2">
+                <p className="font-semibold">{courtFacts(clinic)}</p>
                 <p>{clinic.summary}</p>
-                <ButtonLink href={`/clinics/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
+                <ButtonLink href={`/courts/${clinic.slug}`} className="w-fit">Book an hour</ButtonLink>
               </FramedCard>
             </li>
           ))}

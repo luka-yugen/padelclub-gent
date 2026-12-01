@@ -39,7 +39,7 @@ export const Bookings: CollectionConfig = {
       relationTo: 'timeSlots',
       required: true,
       admin: {
-        description: 'The clinic time slot this booking is for.',
+        description: 'The court hour this booking is for.',
       },
     },
     {

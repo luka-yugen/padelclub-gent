@@ -1,8 +1,8 @@
 // The facts of the example site. When you turn the starter into your own project, this file and the
 // seed are where the example content lives.
 //
-// Leie Padel Club is a made-up bicycle repair service at a college. Every fact here comes from the
-// course's Leie Padel Club fact sheet, so the site, the lessons and the exercises all tell the same story.
+// Leie Padel Club is a made-up padel club in Ghent, the team project of team 20. Every fact here is
+// made up for the course; docs/brief.md says who the site is for.
 //
 // The seed (src/seed/seed.ts) copies these facts into the database ONCE per database: after its first
 // complete run it notes in the database that the example was added, and every later run, on each
@@ -16,8 +16,8 @@
 // - to start from an empty site instead, set ADD_EXAMPLE_CONTENT to false in src/seed/seed.ts before
 //   your first deploy; after it, delete the example records in /admin (they do not come back).
 //
-// `as const` makes every value here fixed: TypeScript then knows, for example, that the clinic's day is
-// exactly 'Saturday', not just "some text", and warns about a typo anywhere it is used.
+// `as const` makes every value here fixed: TypeScript then knows, for example, that the e-mail address is
+// exactly 'hello@leiepadel.example', not just "some text", and warns about a typo anywhere it is used.
 
 // The site's name: in the header, the footer and every browser tab ("<Page> · Leie Padel Club", from
 // SITE_TITLE below). Change it here, once.
@@ -34,18 +34,8 @@ export const CAMPUS_CYCLE = {
   place: 'The courts by the Leie, Leiekaai 999, Ghent',
   email: 'hello@leiepadel.example',
   pricingRule: 'One price per court per hour, for members and visitors alike. Rackets and balls can be rented with your booking; you pay at the bar.',
-  // The clinic is NOT in the seed: you add it yourself in /admin (a later exercise in the course asks
-  // you to add it), with its time slots. These are the agreed facts for it: Saturday 15:00 to 17:00,
-  // four 30-minute slots, two bicycles per slot.
-  // Nothing reads these; they are here so you type the same values in /admin.
-  clinicDefaults: {
-    day: 'Saturday',
-    startTime: '15:00',
-    endTime: '17:00',
-    slotMinutes: 30,
-    placesPerSlot: 2,
-    slotTimes: ['15:00', '15:30', '16:00', '16:30'],
-  },
+  // The courts are NOT in the seed: editors add them in /admin, with their hours (Time Slots, one
+  // group per hour) and their features.
 } as const
 
 // Shown on the booking form, in the booking confirmation and on the privacy page. One copy here, so
