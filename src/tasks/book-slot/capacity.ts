@@ -7,7 +7,7 @@ import { lockTimeSlot } from '../../lib/slotLock'
 import { PLACES } from './places'
 
 // The booking form shows this message as it is, next to the time slots.
-export const FULL_MESSAGE = 'This slot is full. Choose another time.'
+export const FULL_MESSAGE = 'Someone has just booked this hour. Choose another hour.'
 
 /**
  * Stops a booking when its slot is full, on a new booking and on a change to an existing one.

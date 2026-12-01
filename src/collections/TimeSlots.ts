@@ -15,7 +15,7 @@ export function brusselsTime(startsAt: string | Date | null | undefined): string
   return new Intl.DateTimeFormat('en-GB', { timeZone: SITE_TIME_ZONE, dateStyle: 'medium', timeStyle: 'short' }).format(date)
 }
 
-// One bookable half hour of a clinic.
+// One bookable hour of a court.
 export const TimeSlots: CollectionConfig = {
   slug: 'timeSlots',
   admin: {
@@ -34,7 +34,7 @@ export const TimeSlots: CollectionConfig = {
       ),
     ],
     beforeChange: [
-      requireExistingRelation('clinic', 'clinics', 'This clinic no longer exists. Choose another clinic.'),
+      requireExistingRelation('clinic', 'clinics', 'This court no longer exists. Choose another court.'),
       preventCapacityReduction,
     ],
     afterRead: [
@@ -51,6 +51,7 @@ export const TimeSlots: CollectionConfig = {
     // One-to-many: every time slot belongs to exactly one clinic. Stored here.
     {
       name: 'clinic',
+      label: 'Court',
       type: 'relationship',
       relationTo: 'clinics',
       required: true,
@@ -73,11 +74,11 @@ export const TimeSlots: CollectionConfig = {
       name: 'places',
       type: 'number',
       required: true,
-      defaultValue: 2,
+      defaultValue: 1,
       min: 1,
       validate: positiveInteger,
       admin: {
-        description: 'How many bicycles can be booked in this time slot. The clinic takes 2.',
+        description: 'How many groups can book this hour. A court takes one group of up to four players, so leave it at 1.',
       },
     },
     // Not stored: worked out from startsAt every time a time slot is read, for the list in /admin.

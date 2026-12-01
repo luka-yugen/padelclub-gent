@@ -74,6 +74,7 @@ export interface Config {
     clinics: Clinic;
     timeSlots: TimeSlot;
     bookings: Booking;
+    features: Feature;
     throttle: Throttle;
     members: Member;
     'payload-kv': PayloadKv;
@@ -88,6 +89,9 @@ export interface Config {
     timeSlots: {
       bookings: 'bookings';
     };
+    features: {
+      courts: 'clinics';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
@@ -96,6 +100,7 @@ export interface Config {
     clinics: ClinicsSelect<false> | ClinicsSelect<true>;
     timeSlots: TimeSlotsSelect<false> | TimeSlotsSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
+    features: FeaturesSelect<false> | FeaturesSelect<true>;
     throttle: ThrottleSelect<false> | ThrottleSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -251,21 +256,41 @@ export interface Clinic {
    * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
    */
   slug: string;
-  day: 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
+  setting: 'indoor' | 'outdoor';
   /**
-   * Use the 24-hour clock, for example 18:30.
+   * For the whole court, up to four players.
    */
-  startTime: string;
+  pricePerHour?: number | null;
   /**
-   * Use the 24-hour clock, for example 17:00.
-   */
-  endTime: string;
-  /**
-   * If your course gave you a personal code for warm-up 4, put it in this summary.
+   * Two or three sentences: what kind of court it is and what a player notices.
    */
   summary: string;
+  features?: (number | Feature)[] | null;
   timeSlots?: {
     docs?: (number | TimeSlot)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "features".
+ */
+export interface Feature {
+  id: number;
+  name: string;
+  /**
+   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  /**
+   * One or two sentences: why a player would want it.
+   */
+  description?: string | null;
+  courts?: {
+    docs?: (number | Clinic)[];
     hasNextPage?: boolean;
     totalDocs?: number;
   };
@@ -281,7 +306,7 @@ export interface TimeSlot {
   clinic: number | Clinic;
   startsAt: string;
   /**
-   * How many bicycles can be booked in this time slot. The clinic takes 2.
+   * How many groups can book this hour. A court takes one group of up to four players, so leave it at 1.
    */
   places: number;
   label?: string | null;
@@ -300,7 +325,7 @@ export interface TimeSlot {
 export interface Booking {
   id: number;
   /**
-   * The clinic time slot this booking is for.
+   * The court hour this booking is for.
    */
   timeSlot: number | TimeSlot;
   name: string;
@@ -403,6 +428,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'bookings';
         value: number | Booking;
+      } | null)
+    | ({
+        relationTo: 'features';
+        value: number | Feature;
       } | null)
     | ({
         relationTo: 'throttle';
@@ -527,10 +556,10 @@ export interface PagesSelect<T extends boolean = true> {
 export interface ClinicsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
-  day?: T;
-  startTime?: T;
-  endTime?: T;
+  setting?: T;
+  pricePerHour?: T;
   summary?: T;
+  features?: T;
   timeSlots?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -559,6 +588,18 @@ export interface BookingsSelect<T extends boolean = true> {
   note?: T;
   member?: T;
   requestId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "features_select".
+ */
+export interface FeaturesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  courts?: T;
   updatedAt?: T;
   createdAt?: T;
 }

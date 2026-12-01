@@ -27,22 +27,6 @@ export const slug: Field = {
   },
 }
 
-export const day: Field = {
-  name: 'day',
-  type: 'select',
-  required: true,
-  options: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-}
-
-export const startTime: Field = {
-  name: 'startTime',
-  type: 'text',
-  required: true,
-  admin: {
-    description: 'Use the 24-hour clock, for example 18:30.',
-  },
-}
-
 export const price: Field = {
   name: 'price',
   type: 'number',

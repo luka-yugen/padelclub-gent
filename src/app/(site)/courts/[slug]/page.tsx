@@ -1,5 +1,6 @@
-// One clinic's page, /clinics/<slug>: example task 2, "book a clinic slot". It shows the clinic and
-// the booking form with the time slots that have not started yet and their places left.
+// One court's page, /courts/<slug>: our primary task, "book a court for an hour". It shows the court,
+// its features (one side of the many-to-many) and the booking form with the hours that have not
+// started yet, each free or booked.
 // The checks and the save are in src/tasks/book-slot/ (see its README.md).
 //
 // Bookings are private: this page reads only HOW MANY bookings each slot has, never a name or an
@@ -7,6 +8,7 @@
 import { randomUUID } from 'node:crypto'
 import type { Metadata } from 'next'
 import { headers } from 'next/headers'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import { cache } from 'react'
@@ -14,7 +16,7 @@ import { BookingForm } from '@/components/site/BookingForm'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
 import { ParentLink } from '@/components/site/ParentLink'
-import { formatSlotTime, formatWhen, imageFrom } from '@/lib/format'
+import { formatPrice, formatSlotTime, imageFrom } from '@/lib/format'
 import { membersAreaOn, signedInMember } from '@/lib/membersArea'
 import config from '@/payload.config'
 
@@ -29,7 +31,7 @@ type Props = { params: Promise<{ slug: string }> }
 // cache(): the page and its browser-tab title ask for the same record once per visit.
 const findClinic = cache(async (slug: string) => {
   const payload = await getPayload({ config })
-  const found = await payload.find({ collection: 'clinics', where: { slug: { equals: slug } }, depth: 0, limit: 1, joins: false })
+  const found = await payload.find({ collection: 'clinics', where: { slug: { equals: slug } }, depth: 1, limit: 1, joins: false })
   return found.docs[0]
 })
 
@@ -83,6 +85,8 @@ export default async function ClinicPage({ params }: Props) {
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: CLINIC_IMAGE } }, limit: 1 })).docs[0]
   // The place, from the Site facts global (src/globals/SiteFacts.ts).
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
+  // The court's features, read at depth 1 as whole records (a deleted one comes back as a bare id).
+  const features = (clinic.features ?? []).filter((feature) => typeof feature === 'object')
 
   // The optional members' area (src/lib/membersArea.ts): who is logged in, so the form can say that
   // this booking will be saved to their account and fill in their name and e-mail address. While the
@@ -92,7 +96,7 @@ export default async function ClinicPage({ params }: Props) {
 
   return (
     <article className="pb-6">
-      <ParentLink href="/clinics" label="Courts" current={clinic.name} />
+      <ParentLink href="/courts" label="Courts" current={clinic.name} />
       <PageTitle
         title={clinic.name}
         intro="Choose a free hour and book this court for it."
@@ -105,8 +109,14 @@ export default async function ClinicPage({ params }: Props) {
         <section aria-labelledby="facts" className="framed grid gap-4 p-6 offset-coral lg:col-start-2 lg:row-start-1">
           <h2 id="facts" className="text-xl">At a glance</h2>
           <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2">
-            <dt className="text-ink-soft">When</dt>
-            <dd className="font-semibold">{formatWhen(clinic)}</dd>
+            <dt className="text-ink-soft">Court</dt>
+            <dd className="font-semibold">{clinic.setting === 'outdoor' ? 'Outdoor' : 'Indoor'}</dd>
+            {clinic.pricePerHour != null && (
+              <>
+                <dt className="text-ink-soft">Price</dt>
+                <dd className="font-semibold">{formatPrice(clinic.pricePerHour)} an hour, for up to four players</dd>
+              </>
+            )}
             {facts.place && (
               <>
                 <dt className="text-ink-soft">Place</dt>
@@ -118,20 +128,35 @@ export default async function ClinicPage({ params }: Props) {
 
         <div className="grid content-start gap-block lg:col-start-1 lg:row-start-1">
           <section aria-labelledby="about" className="grid gap-3">
-            <h2 id="about" className="text-2xl">About the clinic</h2>
+            <h2 id="about" className="text-2xl">About this court</h2>
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
           </section>
 
+          {features.length > 0 && (
+            <section aria-labelledby="features" className="grid gap-3">
+              <h2 id="features" className="text-2xl">What this court has</h2>
+              <ul className="flex flex-wrap gap-2">
+                {features.map((feature) => (
+                  <li key={feature.id}>
+                    <Link href={`/features/${feature.slug}`} className="inline-flex min-h-11 items-center rounded-control border-[1.5px] border-ink px-4 font-semibold">
+                      {feature.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <section aria-labelledby="book" className="framed grid gap-5 p-5 offset-coral sm:p-8">
-            <h2 id="book" className="text-2xl">Book a time slot</h2>
+            <h2 id="book" className="text-2xl">Book an hour</h2>
             {slots.length === 0 ? (
-              <Notice tone="warning" label="No times yet">
-                <p>There are no upcoming time slots yet. Check back soon.</p>
+              <Notice tone="warning" label="No hours yet">
+                <p>The club has not opened any hours on this court yet. Check back soon, or choose another court.</p>
               </Notice>
             ) : allFull ? (
               <Notice tone="warning" label="Fully booked">
-                <p className="font-semibold">Every time slot is full.</p>
-                <p>Check this page again later: a place frees up when someone cancels.</p>
+                <p className="font-semibold">Every hour on this court is booked.</p>
+                <p>Choose another court, or check this page again later: an hour frees up when someone cancels.</p>
               </Notice>
             ) : (
               // The time slots are shown inside the form, by SlotPicker (src/components/site/SlotPicker.tsx).
