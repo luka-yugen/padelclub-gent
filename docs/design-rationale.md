@@ -2,6 +2,8 @@ For teams; a learner working alone can delete this file.
 
 # Design rationale
 
+Written by: Luka (first draft, for Luna and the team to review)
+
 Why your site looks and behaves the way it does. It is read by whoever changes the design later, so
 they know what each choice protects.
 
@@ -34,8 +36,12 @@ on the event's page, under the seats left, so that the user sees both at once.
 
 </td></tr></table>
 
-- **Our sketches:** TODO: the lines that show your pictures, or links to them
-- **What we changed between them:** TODO:
+- **Our sketches:** a court's page, the page of our primary task, at both widths.
+
+![A court's page sketched at phone width](sketch-court-phone.svg)
+
+![A court's page sketched at laptop width](sketch-court-laptop.svg)
+- **What we changed between them:** our first built version showed every hour of the next two weeks in one long list, one hour per line, with the name and e-mail fields below it. In the first test (see `docs/test-report.md`) that list was so long on a phone that the form was hard to find. The sketches show what we changed: the hours are grouped per day under a short day heading, several hours side by side, so the whole form is much shorter. At laptop width "At a glance" stays on the right of the form; on a phone it comes first, under the court's name.
 
 ## Palette and type
 
@@ -53,15 +59,29 @@ Contrast Checker. We chose a warm background because the library's own posters u
 
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| ink `#0e2a33` (dark Leie-water teal) | all text, frames, the primary button |
+| ink-soft `#4a6169` | hints and quieter text, such as "(optional)" |
+| link and focus `#0b5fa5` (court blue) | links and the focus ring around whatever the keyboard is on |
+| mint `#d4f03c` (padel-ball yellow-green), with tint `#ecf8a8` and wash `#f8fde0` | our signature colour: the offset behind framed items, the marker on the current menu item, the page titles' background |
+| coral `#3d8fe0` (court blue), with tint `#bcd9f5` | the offset behind a court's booking form and its facts, the badge "Play this week" |
+| purple `#2bb3a3` (river teal), with tint and wash | the offset behind the home page's photo |
+| red `#d93a3a`, with wash `#fdecec` | errors only, always with a word such as "Error" |
+| canvas `#ffffff` | the page background |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
+| ink `#0e2a33` | canvas `#ffffff` | 15.03:1 | WCAG 2 contrast formula, computed in a script on 1 December 2026 |
+| ink-soft `#4a6169` | canvas `#ffffff` | 6.55:1 | the same |
+| link `#0b5fa5` | canvas `#ffffff` | 6.57:1 | the same |
+| ink `#0e2a33` | ball wash `#f8fde0` (page titles) | 14.39:1 | the same |
+| ink-soft `#4a6169` | ball wash `#f8fde0` | 6.28:1 | the same |
+| ink `#0e2a33` | ball `#d4f03c` (current menu item's marker) | 11.68:1 | the same |
+| ink `#0e2a33` | court-blue tint `#bcd9f5` (badge) | 10.29:1 | the same |
+| ink `#0e2a33` | red wash `#fdecec` (error box) | 13.15:1 | the same |
+| canvas `#ffffff` | ink `#0e2a33` (primary button) | 15.03:1 | the same |
 
-- **Our fonts and sizes:** TODO:
-- **Why these colours and fonts fit our users:** TODO:
+- **Our fonts and sizes:** headings in Barlow Condensed, bold, in capitals; running text in Hanken Grotesk at 17 px with a line height of 1.65. Page titles grow with the width of the window, so they stay on one or two lines on a phone. Lines of text stay under about 68 characters. Both fonts are free (SIL Open Font Licence) and served from our own site.
+- **Why these colours and fonts fit our users:** our players know padel by its court: blue turf, glass, white lines and a yellow ball. The colours come from there and from the Leie next to the club, so the site looks like a padel club and not like a course example. The condensed capitals look like the numbers on a court and keep short headings such as "COURT 3" big on a phone. The text font stays calm and readable, because players often book on a phone on the way to the club.
 
 ## Layout at phone and laptop width
 
@@ -77,8 +97,10 @@ laptop, the cards are three in a row and the filters stay visible on the left.
 
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Home | One column: the title, the photo under it, then the list of courts with their facts and the pricing rule | The title and the photo side by side, the courts and the pricing rule under them |
+| Courts | One card per court under each other, each with Indoor or Outdoor, the price and Book an hour | The same cards, wider, in one column of reading width |
+| A court | Title, photo, then "At a glance", the court's description and features, and the booking form last | "At a glance" on the right of the description and the form, so the price stays in view while booking |
+| A feature | Its description, then the courts that have it as links | The same, with more room around it |
 
 ## The principles we applied
 
@@ -102,9 +124,11 @@ events list and on each event's page.
 
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Visibility of system status (Nielsen) | Every hour says Free or Booked, and an hour that is booked cannot be chosen | A court's booking form |
+| Error prevention (Nielsen) | Only free hours can be chosen; the rackets field accepts only 1 to 4; the same form sent twice saves one booking | A court's booking form |
+| Recognition rather than recall (Nielsen) | Each court card and each court's page repeat Indoor or Outdoor and the price, so a player never has to remember them from another page | Home, Courts, a court's page, a feature's page |
+| Fitts's law | Every hour, every button and every menu link is at least 44 px high, so it is easy to tap on a phone | A court's booking form, the menu |
+| Proximity (Gestalt) | The hours of one day sit together under their day; the price and the place sit together in "At a glance" | A court's page |
 
 ## Forms and feedback
 
@@ -125,17 +149,17 @@ event is full, the event now shows "Full", and the name and e-mail address stay 
 
 </td></tr></table>
 
-**Form:** TODO: the name of the form, and the page it is on
+**Form:** the booking form, on each court's page (`/courts/<slug>`)
 
 | State | What the user sees |
 | --- | --- |
-| Empty | TODO: |
-| Pending | TODO: |
-| Invalid | TODO: |
-| Full | TODO: |
-| Failed | TODO: |
-| Repeated | TODO: |
-| Saved | TODO: |
+| Empty | Every coming hour, grouped per day, each Free or Booked; then Your name and Your e-mail address marked (required), Rackets to rent and Note marked (optional), and the line that this is a practice project with made-up details. Each field has a visible label. |
+| Pending | The button says "Saving your booking…" and cannot be pressed again until the answer is back. |
+| Invalid | A box at the top says the booking was not saved and links to each field with a problem; the message stands next to the field, for example "Enter a whole number from 1 to 4, or leave it empty." under Rackets to rent. What the player typed stays. |
+| Full | The hour was booked by someone else while the player was typing: "Someone has just booked this hour. Choose another hour." The list now shows that hour as Booked, and the name, e-mail address and rackets stay. When every hour of a court is booked, the page says so and suggests another court. |
+| Failed | "Your booking was not saved because of a problem on our side. Please try again in a minute." Everything typed stays. With no connection at all, the page says to check the connection and press Book this hour again, and that the player will not be booked twice. |
+| Repeated | The same form sent twice, by a double click or a retry, saves one booking; a second send says "This form already saved a booking. Reload the page to make another booking." |
+| Saved | The confirmation page "Booking saved": "Your booking is saved. This is a practice project: use made-up details; no one will contact you.", with the court, the hour, the rackets and the place. |
 
 ## What makes it our own
 
@@ -149,5 +173,5 @@ first. We kept the starter's form layout, because most of our users reserve on a
 
 </td></tr></table>
 
-- **What differs from the starter:** TODO: layout, fonts, images, words
-- **What we kept from the starter, and why it fits our users:** TODO:
+- **What differs from the starter:** colours of our own (court blue, ball yellow-green, Leie teal); condensed capital headings; nearly square corners and a wider offset; our own photos of a padel court and of rackets, and a racket mark in the header instead of the bicycle; the court's page shows Indoor or Outdoor, the price and the features, with the hours grouped per day; all words speak of courts and hours, not of clinics and slots.
+- **What we kept from the starter, and why it fits our users:** the framed cards with a solid offset, because they make each court and the booking form stand out as one thing to act on; the booking form's states and messages, because they already protect a player from double bookings and lost input; the four-item menu, because a small club needs no more.
