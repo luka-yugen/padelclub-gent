@@ -332,6 +332,10 @@ export interface Booking {
   email: string;
   note?: string | null;
   /**
+   * How many rackets to have ready at the court. Empty: the players bring their own.
+   */
+  rackets?: number | null;
+  /**
    * The member who was logged in when they booked (members' area only).
    */
   member?: (number | null) | Member;
@@ -586,6 +590,7 @@ export interface BookingsSelect<T extends boolean = true> {
   name?: T;
   email?: T;
   note?: T;
+  rackets?: T;
   member?: T;
   requestId?: T;
   updatedAt?: T;

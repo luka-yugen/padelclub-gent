@@ -1,7 +1,7 @@
 # Example task 2: book a clinic slot
 
 A user who wants their bicycle checked or repaired opens the **Repair clinic**, chooses a time slot
-that still has a place, gives a name and an e-mail address, and presses **Book this slot**. The
+that still has a place, gives a name and an e-mail address, and presses **Book this hour**. The
 booking is saved, and the confirmation page says so. A full slot cannot be booked.
 
 ## Where it lives
@@ -26,7 +26,7 @@ protect them:
 | `src/app/(site)/courts/[slug]/error.tsx` | The last safety net: "This page could not be shown", with Try again |
 | `tests/integration/booking.test.ts`, `booking-race.test.ts`, `tests/unit/book-slot.test.ts` | The tests |
 
-## What happens when a user presses "Book this slot"
+## What happens when a user presses "Book this hour"
 
 `createBooking` checks, in this order, and stops at the first "no":
 
@@ -74,7 +74,7 @@ Say your site sells seats for performances.
 2. **`createBooking.ts`**: your field names. `read(formData, '…')` reads each field the form sends;
    the `data` in `payload.create` says which ones are saved. A field that is not in both is never saved.
    Change the collection names (`timeSlots`, `clinics`, `bookings`) and the messages to your words.
-3. **The page and the two components**: your labels and words ("Choose a time", "Book this slot").
+3. **The page and the two components**: your labels and words ("Choose a time", "Book this hour").
 4. **In a team, `src/course-check.config.ts`**: the collection your task now saves into, and its
    name field (see [How to adapt the two tasks](../../../docs/guides/ux-decisions.md#how-to-adapt-the-two-tasks)).
 
