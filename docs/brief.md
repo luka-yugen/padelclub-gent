@@ -56,7 +56,7 @@ count them at two events.
 | Kind of user | What they come to do | What they have when it is done |
 | --- | --- | --- |
 | A player who wants to play this week | Book a free court for one hour, for themselves and three friends | A saved booking for a court and an hour, and an honest confirmation |
-| A player who prefers a certain court | Find the courts that suit them, for example only the indoor courts when it rains | A short list of courts they can book, that they can share with their friends |
+| A player who prefers a certain court | Find the courts that suit them, for example only the indoor courts when it rains, or a court with floodlights for the evening | A short list of courts they can book, that they can share with their friends |
 | The club manager | Open the bookings of a day in the admin screen | Knows which courts are taken and how many rackets to have ready |
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
