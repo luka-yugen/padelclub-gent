@@ -1,7 +1,7 @@
 'use client'
 
 // What this is: the clinic's booking form: choose a time, give a name and an e-mail address, add a
-// note if you like, and press "Book this slot". It runs in the browser ('use client'), so it can show
+// note if you like, and press "Book this hour". It runs in the browser ('use client'), so it can show
 // "Saving your booking…" while the server works and point at the problems when a booking was not
 // saved. The checks and the save happen on the server: src/tasks/book-slot/ (see its README.md).
 //
@@ -135,6 +135,15 @@ export function BookingForm(props: BookingFormProps) {
           </Label>
           <Input id="email" name="email" type="email" autoComplete="email" required defaultValue={values.email} className="scroll-mt-16" {...problem('email')} />
           {errors.email && <FieldError id="email-error">{errors.email}</FieldError>}
+        </div>
+
+        <div className="grid gap-2">
+          <Label htmlFor="rackets">
+            Rackets to rent <span className="font-normal text-ink-soft">(optional)</span>
+          </Label>
+          <p id="rackets-hint" className="text-ink-soft">From 1 to 4. Leave it empty if you bring your own. You pay for them at the bar.</p>
+          <Input id="rackets" name="rackets" type="number" inputMode="numeric" min={1} max={4} defaultValue={values.rackets} className="scroll-mt-28" {...problem('rackets')} aria-describedby={errors.rackets ? 'rackets-hint rackets-error' : 'rackets-hint'} />
+          {errors.rackets && <FieldError id="rackets-error">{errors.rackets}</FieldError>}
         </div>
 
         <div className="grid gap-2">

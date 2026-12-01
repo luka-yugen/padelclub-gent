@@ -36,11 +36,11 @@ export default async function BookedPage({ params, searchParams }: Props) {
   if (!clinic) notFound()
 
   // The booking named in the link, if its signature is right. Bookings are private, so this server
-  // code reads it with overrideAccess: true, and only its time slot (select): never the name or e-mail.
+  // code reads it with overrideAccess: true, and only its time slot and rackets (select): never the name or e-mail.
   const id = bookingIdFromRef((await searchParams).ref)
   const booking = id === null
     ? null
-    : await payload.findByID({ collection: 'bookings', id, depth: 0, select: { timeSlot: true, member: true }, overrideAccess: true, disableErrors: true })
+    : await payload.findByID({ collection: 'bookings', id, depth: 0, select: { timeSlot: true, member: true, rackets: true }, overrideAccess: true, disableErrors: true })
   const slotId = typeof booking?.timeSlot === 'number' ? booking.timeSlot : null
   const slot = slotId === null ? null : await payload.findByID({ collection: 'timeSlots', id: slotId, depth: 0, joins: false, disableErrors: true })
   // The booking must also be for THIS clinic: a link to another clinic's booking shows nothing.
@@ -95,6 +95,12 @@ export default async function BookedPage({ params, searchParams }: Props) {
             <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{clinic.name}</dd>
             <dt className="text-ink-soft">Time</dt>
             <dd className="font-semibold">{formatSlotTime(slot.startsAt)}</dd>
+            {booking?.rackets && (
+              <>
+                <dt className="text-ink-soft">Rackets</dt>
+                <dd className="font-semibold">{booking.rackets} to rent, ready at the court</dd>
+              </>
+            )}
             {facts.place && (
               <>
                 <dt className="text-ink-soft">Place</dt>
