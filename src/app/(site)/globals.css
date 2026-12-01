@@ -36,27 +36,42 @@
  *   keyboard need it to see where they are.
  */
 
+/*
+ * LEIE PADEL CLUB'S OWN LOOK (team 20), on top of the starter's tokens below. What we changed and why
+ * is in docs/design-rationale.md:
+ * - Colour: dark Leie-water teal for text and frames, court blue for links and the focus ring, and the
+ *   yellow-green of a padel ball as our signature colour. To keep the starter's class names working,
+ *   "mint" now holds the ball colour, "coral" the court blue and "purple" the river teal. Errors get a
+ *   red of their own, because coral is no longer red.
+ * - Type: Barlow Condensed for headings, upper case, like the lines and numbers on a court; Hanken
+ *   Grotesk stays for running text, because it reads well at small sizes on a phone.
+ * - Shape: nearly square corners and a wider offset, like the painted lines of a court.
+ */
+
 @import 'tailwindcss';
 
 @theme {
   /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
+  --color-ink: #0e2a33;
+  --color-ink-soft: #4a6169;
   --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+  --color-line: #c9d8d6;
+  --color-link: #0b5fa5;
+  --color-focus: #0b5fa5;
+  --color-blue-tint: #e6f1f8;
 
-  --color-mint: #33dfc8;
-  --color-mint-tint: #b5ebe4;
-  --color-mint-wash: #e4fbf8;
-  --color-purple: #705bfe;
-  --color-purple-tint: #ccc2ff;
-  --color-purple-wash: #f1eeff;
-  --color-coral: #ff6868;
-  --color-coral-tint: #ffb5b5;
-  --color-coral-wash: #fff0f0;
+  /* mint = padel ball, purple = river teal, coral = court blue (see the comment at the top). */
+  --color-mint: #d4f03c;
+  --color-mint-tint: #ecf8a8;
+  --color-mint-wash: #f8fde0;
+  --color-purple: #2bb3a3;
+  --color-purple-tint: #bfe9e3;
+  --color-purple-wash: #e8f7f5;
+  --color-coral: #3d8fe0;
+  --color-coral-tint: #bcd9f5;
+  --color-coral-wash: #eaf3fc;
+  --color-red: #d93a3a;
+  --color-red-wash: #fdecec;
   --color-yellow: #ffcf11;
   --color-yellow-tint: #ffeeac;
   --color-yellow-wash: #fff9df;
@@ -69,13 +84,13 @@
   --color-success-wash: var(--color-mint-wash);
   --color-warning: var(--color-yellow);
   --color-warning-wash: var(--color-yellow-wash);
-  --color-error: var(--color-coral);
-  --color-error-wash: var(--color-coral-wash);
+  --color-error: var(--color-red);
+  --color-error-wash: var(--color-red-wash);
   --color-info: var(--color-link);
   --color-info-wash: var(--color-blue-tint);
 
   /* Type: next/font (in layout.tsx) puts the font's real name in --font-hanken-grotesk. */
-  --font-heading: var(--font-hanken-grotesk), system-ui, sans-serif;
+  --font-heading: var(--font-barlow-condensed), system-ui, sans-serif;
   --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
   --font-sans: var(--font-body);
 
@@ -104,11 +119,11 @@
   --spacing-gutter: clamp(1rem, 4vw, 3rem);
 
   /* Shape */
-  --radius-control: 0.625rem;
-  --radius-frame: 0.875rem;
-  --radius-panel: 1.5rem;
+  --radius-control: 0.25rem;
+  --radius-frame: 0.25rem;
+  --radius-panel: 0.5rem;
   --frame-width: 2px;
-  --offset-size: 6px;
+  --offset-size: 8px;
 
   /* Focus */
   --focus-width: 3px;
@@ -171,13 +186,14 @@
   h3,
   h4 {
     font-family: var(--font-heading);
-    font-weight: 850;
-    letter-spacing: -0.015em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
     text-wrap: balance;
   }
 
   h1 {
-    font-weight: 900;
+    font-weight: 800;
   }
 
   /* Links are blue AND underlined: colour alone is not enough for everyone to spot a link. */
