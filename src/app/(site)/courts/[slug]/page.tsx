@@ -100,7 +100,7 @@ export default async function ClinicPage({ params }: Props) {
       <ParentLink href="/courts" label="Courts" current={clinic.name} />
       <PageTitle
         title={clinic.name}
-        intro="Choose a free hour and book this court for it."
+        intro="Choose an available hour and book this court for it."
         image={imageFrom(picture)}
         className="mt-3 sm:mt-4"
       />

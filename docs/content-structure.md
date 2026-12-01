@@ -61,7 +61,7 @@ The collection our transactional task saves into is named in `src/course-check.c
 
 1. On the home page, choose **Courts** in the menu.
 2. Under Court 1, choose **Book an hour**.
-3. Under **Choose an hour**, choose an hour that says Free.
+3. Under **Choose an hour**, choose an hour that says Available.
 4. Fill in **Your name** and **Your e-mail address** (made up). **Rackets to rent** is optional. Choose **Book this hour**.
 5. The page says "Booking saved", with the court and the hour.
 
@@ -69,4 +69,4 @@ The collection our transactional task saves into is named in `src/course-check.c
 
 1. On the home page, choose **Courts** in the menu.
 2. Choose **Indoor**: only Court 1 and Court 2 are left, and the address ends in `?setting=indoor`.
-3. Open Court 2: it shows the price, its features and its free hours.
+3. Open Court 2: it shows the price, its features and its available hours.

@@ -44,7 +44,7 @@ Written by: Luka (for Luna and the team to review)
 
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| Visibility of system status | Every hour says Free or Booked | Booking form |
+| Visibility of system status | Every hour says Available or Booked | Booking form |
 | Error prevention | A booked hour cannot be chosen | Booking form |
 | Fitts's law | Hours and buttons are at least 44 px high | Booking form, menu |
 
