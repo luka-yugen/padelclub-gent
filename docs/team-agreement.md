@@ -164,7 +164,9 @@ member. Update the agreement when a member leaves or joins, or when the roles ch
 
 | Member | Date |
 | --- | --- |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
-| TODO: name | TODO: date |
+| Luka | 1 December 2026 |
+| Driss | 1 December 2026 |
+| Youssef | 1 December 2026 |
+| Maxim | 1 December 2026 |
+| Luna | 1 December 2026 |
+| Nore | 1 December 2026 |
