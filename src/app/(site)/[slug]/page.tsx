@@ -22,5 +22,14 @@ export default async function PlainPageRoute({ params }: Props) {
   if (slug === 'home') permanentRedirect('/')
   const page = await findPage(slug)
   if (!page) notFound()
-  return <PlainPage page={page} />
+  return (
+    <PlainPage page={page}>
+      {/* Only on the privacy page: what the map on the contact page shares. The rest is in /admin. */}
+      {slug === 'privacy' && (
+        <p className="max-w-(--container-reading)">
+          The contact page shows a map from openstreetmap.org. When the map loads, OpenStreetMap receives your internet (IP) address.
+        </p>
+      )}
+    </PlainPage>
+  )
 }
