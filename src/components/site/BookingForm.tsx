@@ -17,7 +17,7 @@
 //
 // What to change for your own site: the labels and the words. Keep the hidden fields and the notice.
 import { unstable_rethrow } from 'next/navigation'
-import { createContext, use, useActionState, useEffect, useRef } from 'react'
+import { createContext, use, useActionState, useEffect, useRef, useState } from 'react'
 import { BookingProblem } from '@/components/site/BookingProblem'
 import { BookingSubmitButton } from '@/components/site/BookingSubmitButton'
 import { FieldError } from '@/components/site/FieldError'
@@ -84,6 +84,11 @@ export function BookingForm(props: BookingFormProps) {
   const values = failed?.values ?? (member ? { ...EMPTY, name: member.name, email: member.email } : EMPTY)
   const errors: Partial<Record<BookingField, string>> = failed?.errors ?? {}
 
+  // The hour the player chose, repeated above the button: on a phone the hours are out of sight by then
+  // (finding 2 in docs/test-report.md). A booked hour is never shown as chosen.
+  const [chosenId, setChosenId] = useState(values.timeSlot)
+  const chosenSlot = slots.find((slot) => String(slot.id) === chosenId && slot.placesLeft > 0)
+
   // After a failed send, move the keyboard focus to the box at the top: a screen reader reads it out,
   // and the next Tab reaches the first link in it.
   const summary = useRef<HTMLDivElement>(null)
@@ -118,7 +123,7 @@ export function BookingForm(props: BookingFormProps) {
         <input type="hidden" name="clinic" value={clinic} />
         <input type="hidden" name="requestId" value={requestId} />
 
-        <SlotPicker slots={slots} selected={values.timeSlot} error={errors.timeSlot} />
+        <SlotPicker slots={slots} selected={values.timeSlot} error={errors.timeSlot} onChoose={setChosenId} />
 
         <div className="grid gap-2">
           <Label htmlFor="name">
@@ -175,6 +180,12 @@ export function BookingForm(props: BookingFormProps) {
         <Notice>
           <p>{MADE_UP_DATA_NOTICE}</p>
         </Notice>
+
+        {chosenSlot && (
+          <p className="font-semibold">
+            Your hour: {chosenSlot.day}, {chosenSlot.hour}
+          </p>
+        )}
 
         <BookingSubmitButton />
       </SentValues>

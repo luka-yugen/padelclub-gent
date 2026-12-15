@@ -30,12 +30,14 @@ type SlotPickerProps = {
   // The slot chosen before the form came back with a problem, so the choice is kept.
   selected?: string
   error?: string
+  // Called with the hour's id when the player chooses it, so the form can repeat it above its button.
+  onChoose?: (id: string) => void
 }
 
 // How many days show at once; the later ones are behind "Show later days".
 const DAYS_SHOWN = 7
 
-export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
+export function SlotPicker({ slots, selected, error, onChoose }: SlotPickerProps) {
   const days = groupByDay(slots)
   const soon = days.slice(0, DAYS_SHOWN)
   const later = days.slice(DAYS_SHOWN)
@@ -68,6 +70,7 @@ export function SlotPicker({ slots, selected, error }: SlotPickerProps) {
                   className="size-5 shrink-0 accent-ink"
                   defaultChecked={selected === String(slot.id)}
                   disabled={full}
+                  onChange={() => onChoose?.(String(slot.id))}
                   required
                 />
                 <span className="grid leading-tight">
