@@ -1,5 +1,7 @@
 # Decision: an integration
 
+Written by: Nore
+
 Whether the site connects to another service, and to which. Its reader comes later, with one
 question: can I change this, and what happens if I do?
 
@@ -25,8 +27,8 @@ a seat need to find the building (requirement R4).
 
 </td></tr></table>
 
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Do we show a map of where the club is, and from which service?
+- **The need or requirement behind it:** a player who booked a court needs to find the club.
 
 ## Options considered
 
@@ -52,8 +54,8 @@ no data to anyone, but a user must look up the way in another app.
 
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No integration | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No integration | The address as text, and no data goes to another service. | A player looks up the way in another app. |
+| A map from OpenStreetMap | The place is visible on the contact page itself. | OpenStreetMap receives the user's internet address. |
 
 ## The decision
 
@@ -70,10 +72,10 @@ laptop: the map shows the marker on the library.
 
 </td></tr></table>
 
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** a map from OpenStreetMap on the contact page.
+- **What we installed, and where its settings are:** nothing to install. The map is an iframe in `src/app/(site)/contact/page.tsx`, with the place in its address (pull request #13).
+- **How we checked that it does what we expected:** we opened the contact page on the live site on a laptop on 15 December 2026: the map loads and shows the marker by the Leie. Not checked on a real phone yet.
+- **Who took part in the decision:** Nore
 
 ## Why
 
@@ -88,8 +90,8 @@ us how many users would look at a map.
 
 </td></tr></table>
 
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** it needs no account and no key, so it fits our free plans: the map worked without either. It is also on the course's suggested list, with a recipe (R11).
+- **What this evidence cannot tell us:** how many players will use the map.
 
 ## Consequences
 
@@ -103,12 +105,12 @@ privacy page says so. When the service is down, the page still shows the address
 
 </td></tr></table>
 
-- **The accounts it needs, and its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO:
-- **How we could leave the service later:** TODO:
-- **The personal data that leaves our site, and whether it needs a cookie banner:** TODO:
-- **What happens to our site when the service is down:** TODO:
+- **The accounts it needs, and its cost in money and in time:** no account and no money; one small pull request.
+- **Who maintains it:** whoever changes the site's code; only needed when the club moves.
+- **What we give up:** directions on the map itself, and a guarantee that it always works: the map servers run on donations.
+- **How we could leave the service later:** remove the iframe and its link from the contact page, and the sentence from the privacy page.
+- **The personal data that leaves our site, and whether it needs a cookie banner:** the user's internet address and browser details go to OpenStreetMap when the map loads. Our privacy page names the internet address. We added no cookie banner, and have not checked yet whether the map sets cookies.
+- **What happens to our site when the service is down:** the map stays empty; the address is still there as text.
 
 ## Facts read on
 
@@ -123,7 +125,8 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| OpenStreetMap's tile usage policy | https://operations.osmfoundation.org/policies/tiles/ | 15 December 2026 |
+| OpenStreetMap Foundation's privacy policy | https://osmfoundation.org/wiki/Privacy_Policy | 15 December 2026 |
 
 ## Review when
 
@@ -136,4 +139,4 @@ enough.
 
 </td></tr></table>
 
-TODO: when to review it.
+When the club moves, or when the map stops loading on the live site.
