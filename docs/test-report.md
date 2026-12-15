@@ -28,9 +28,9 @@ Written by: Luka (Nore does the second round)
 - **Pull request:** #9
 
 - **Finding:** 2
-- **Fixed or not fixed:** not fixed yet: after #9 the hour is much closer to the button. We look again in the retest.
-- **What we changed:** nothing yet.
-- **Pull request:** none
+- **Fixed or not fixed:** fixed, so that the hour can be checked before booking. We look again in the retest.
+- **What we changed:** the chosen hour is repeated above the button, for example "Your hour: Friday 18 December, 20:00".
+- **Pull request:** #12
 
 **Retest:** planned before the final hand-in, with a person outside the team.
 
