@@ -1,6 +1,7 @@
 // The courts' list page, where the menu's "Courts" link goes. It lists every court with a link to its
 // own page. Until an editor adds a court in /admin, it says so honestly instead of showing an empty page.
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
 import { FramedCard } from '@/components/site/FramedCard'
@@ -20,11 +21,32 @@ export const metadata: Metadata = {
   description: 'Book a padel court at Leie Padel Club in Ghent for an hour, indoor or outdoor.',
 }
 
-export default async function ClinicsPage() {
+// The choices above the list. Each one is a plain link, so a narrowed list can be shared.
+const FILTERS = [
+  { label: 'All courts', setting: undefined, href: '/courts' },
+  { label: 'Indoor', setting: 'indoor', href: '/courts?setting=indoor' },
+  { label: 'Outdoor', setting: 'outdoor', href: '/courts?setting=outdoor' },
+] as const
+
+type Props = { searchParams: Promise<{ setting?: string | string[] }> }
+
+export default async function ClinicsPage({ searchParams }: Props) {
+  // Only 'indoor' and 'outdoor' narrow the list; anything else in the address shows all courts.
+  const asked = (await searchParams).setting
+  const setting = asked === 'indoor' || asked === 'outdoor' ? asked : undefined
   const payload = await getPayload({ config })
   // In the order of their names: Court 1, Court 2, and so on.
-  const clinics = (await payload.find({ collection: 'clinics', sort: 'name', depth: 0, limit: 20, joins: false })).docs
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: CLINIC_IMAGE } }, limit: 1 })).docs[0]
+  const clinics = (
+    await payload.find({ collection: 'clinics', sort: 'name', depth: 0, limit: 20, joins: false })
+  ).docs
+  const shown = setting ? clinics.filter((clinic) => clinic.setting === setting) : clinics
+  const picture = (
+    await payload.find({
+      collection: 'media',
+      where: { filename: { contains: CLINIC_IMAGE } },
+      limit: 1,
+    })
+  ).docs[0]
 
   return (
     <div className="pb-6">
@@ -36,20 +58,48 @@ export default async function ClinicsPage() {
       {clinics.length === 0 ? (
         <Notice tone="warning" label="Not open yet" className="max-w-3xl">
           <p className="font-heading text-xl font-extrabold">No courts to book yet</p>
-          <p>The club is adding its courts. Soon you can choose a court on this page and book it for an hour.</p>
+          <p>
+            The club is adding its courts. Soon you can choose a court on this page and book it for
+            an hour.
+          </p>
         </Notice>
       ) : (
-        <ul className="grid max-w-3xl gap-block">
-          {clinics.map((clinic) => (
-            <li key={clinic.id} className="grid">
-              <FramedCard title={clinic.name} href={`/courts/${clinic.slug}`} accent="coral" headingLevel="h2">
-                <p className="font-semibold">{courtFacts(clinic)}</p>
-                <p>{clinic.summary}</p>
-                <ButtonLink href={`/courts/${clinic.slug}`} className="w-fit">Book an hour</ButtonLink>
-              </FramedCard>
-            </li>
-          ))}
-        </ul>
+        <>
+          <nav aria-label="Filter courts" className="mb-6">
+            <ul className="flex flex-wrap gap-2">
+              {FILTERS.map((filter) => (
+                <li key={filter.label}>
+                  <Link
+                    href={filter.href}
+                    aria-current={filter.setting === setting ? 'page' : undefined}
+                    className="inline-flex min-h-11 items-center rounded-control border-[1.5px] border-ink px-4 font-semibold aria-[current=page]:bg-ink aria-[current=page]:text-white"
+                  >
+                    {filter.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          {shown.length === 0 && <p>There are no {setting} courts yet. Choose All courts.</p>}
+          <ul className="grid max-w-3xl gap-block">
+            {shown.map((clinic) => (
+              <li key={clinic.id} className="grid">
+                <FramedCard
+                  title={clinic.name}
+                  href={`/courts/${clinic.slug}`}
+                  accent="coral"
+                  headingLevel="h2"
+                >
+                  <p className="font-semibold">{courtFacts(clinic)}</p>
+                  <p>{clinic.summary}</p>
+                  <ButtonLink href={`/courts/${clinic.slug}`} className="w-fit">
+                    Book an hour
+                  </ButtonLink>
+                </FramedCard>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </div>
   )
