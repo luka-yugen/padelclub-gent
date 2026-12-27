@@ -7,7 +7,7 @@ import { ButtonLink } from '@/components/site/ButtonLink'
 import { FramedCard } from '@/components/site/FramedCard'
 import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
-import { courtFacts, imageFrom } from '@/lib/format'
+import { courtFacts, formatSlotTime, imageFrom } from '@/lib/format'
 import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
@@ -40,6 +40,39 @@ export default async function ClinicsPage({ searchParams }: Props) {
     await payload.find({ collection: 'clinics', sort: 'name', depth: 0, limit: 20, joins: false })
   ).docs
   const shown = setting ? clinics.filter((clinic) => clinic.setting === setting) : clinics
+
+  // The hours that have not started yet, on all courts, earliest first.
+  const upcoming = await payload.find({
+    collection: 'timeSlots',
+    where: { startsAt: { greater_than: new Date().toISOString() } },
+    sort: 'startsAt',
+    depth: 0,
+    pagination: false,
+    joins: false,
+  })
+  // Which of those hours are booked. `select` fetches only the hour: never a name or an e-mail address.
+  const booked =
+    upcoming.docs.length === 0
+      ? { docs: [] }
+      : await payload.find({
+          collection: 'bookings',
+          where: { timeSlot: { in: upcoming.docs.map((slot) => slot.id) } },
+          select: { timeSlot: true },
+          depth: 0,
+          pagination: false,
+          overrideAccess: true,
+        })
+  // How many bookings each hour has: slot id -> number of bookings.
+  const taken = new Map<number, number>()
+  for (const booking of booked.docs) {
+    const slotId = booking.timeSlot as number
+    taken.set(slotId, (taken.get(slotId) ?? 0) + 1)
+  }
+  // The first three free hours of one court.
+  const nextFreeHours = (clinicId: number) =>
+    upcoming.docs
+      .filter((slot) => slot.clinic === clinicId && (taken.get(slot.id) ?? 0) < slot.places)
+      .slice(0, 3)
   const picture = (
     await payload.find({
       collection: 'media',
@@ -92,6 +125,18 @@ export default async function ClinicsPage({ searchParams }: Props) {
                 >
                   <p className="font-semibold">{courtFacts(clinic)}</p>
                   <p>{clinic.summary}</p>
+                  {nextFreeHours(clinic.id).length === 0 ? (
+                    <p>No free hours at the moment.</p>
+                  ) : (
+                    <div>
+                      <p className="font-semibold">Next free hours</p>
+                      <ul>
+                        {nextFreeHours(clinic.id).map((slot) => (
+                          <li key={slot.id}>{formatSlotTime(slot.startsAt)}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                   <ButtonLink href={`/courts/${clinic.slug}`} className="w-fit">
                     Book an hour
                   </ButtonLink>
