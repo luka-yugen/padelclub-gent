@@ -24,17 +24,11 @@ export default async function PlainPageRoute({ params }: Props) {
   if (!page) notFound()
   return (
     <PlainPage page={page}>
-      {/* Only on the privacy page: what the text in /admin does not mention yet. The rest is in /admin. */}
+      {/* Only on the privacy page: what the map on the contact page shares. The rest is in /admin. */}
       {slug === 'privacy' && (
-        <>
-          <p className="max-w-(--container-reading)">
-            If you rent rackets with a booking, the site also saves how many.
-          </p>
-          <p className="max-w-(--container-reading)">
-            The contact page shows a map from openstreetmap.org. When the map loads, OpenStreetMap
-            receives your internet (IP) address.
-          </p>
-        </>
+        <p className="max-w-(--container-reading)">
+          The contact page shows a map from openstreetmap.org. When the map loads, OpenStreetMap receives your internet (IP) address.
+        </p>
       )}
     </PlainPage>
   )
