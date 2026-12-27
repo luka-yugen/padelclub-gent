@@ -37,7 +37,7 @@ export default async function ClinicsPage({ searchParams }: Props) {
   const payload = await getPayload({ config })
   // In the order of their names: Court 1, Court 2, and so on.
   const clinics = (
-    await payload.find({ collection: 'clinics', sort: 'name', depth: 0, limit: 20, joins: false })
+    await payload.find({ collection: 'clinics', sort: 'name', depth: 1, limit: 20, joins: false })
   ).docs
   const shown = setting ? clinics.filter((clinic) => clinic.setting === setting) : clinics
 
@@ -125,6 +125,14 @@ export default async function ClinicsPage({ searchParams }: Props) {
                 >
                   <p className="font-semibold">{courtFacts(clinic)}</p>
                   <p>{clinic.summary}</p>
+                  {(clinic.features ?? []).some((feature) => typeof feature === 'object') && (
+                    <p>
+                      <span className="font-semibold">This court has: </span>
+                      {(clinic.features ?? [])
+                        .flatMap((feature) => (typeof feature === 'object' ? [feature.name] : []))
+                        .join(', ')}
+                    </p>
+                  )}
                   {nextFreeHours(clinic.id).length === 0 ? (
                     <p>No free hours at the moment.</p>
                   ) : (
