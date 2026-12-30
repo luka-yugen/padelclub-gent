@@ -35,10 +35,10 @@ repository must be transferred to the library before that member leaves.
 
 | Service | What it holds | Owner (account name, not the password) |
 | --- | --- | --- |
-| GitHub | the code | TODO: |
-| Vercel | the live site and its settings | TODO: |
-| Neon | the database (connected through Vercel) | TODO: |
-| Vercel Blob | the images | TODO: |
+| GitHub | the code |Luka|
+| Vercel | the live site and its settings |Luka|
+| Neon | the database (connected through Vercel) |Luka|
+| Vercel Blob | the images |Luka|
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -62,14 +62,14 @@ without help.
 
 </td></tr></table>
 
-| Responsibility | Owner (a role) | Who can log in | Last tested |
-| --- | --- | --- | --- |
-| Content | TODO: | TODO: | TODO: |
-| Access | TODO: | TODO: | TODO: |
-| Updates | TODO: | TODO: | TODO: |
-| Monitoring | TODO: | TODO: | TODO: |
-| Backup and restore | TODO: | TODO: | TODO: |
-| Ownership | TODO: | TODO: | TODO: |
+| Responsibility | Owner (a role) | Who can log in |
+| --- | --- | --- |
+| Content |Luna|everyone|
+| Access |Youssef|everyone|
+| Updates |Nore|everyone|
+| Monitoring |Driss|everyone|
+| Backup and restore |Maxim|everyone|
+| Ownership |Luka|everyone|
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -135,7 +135,6 @@ member has tried it on the preview.
 </td></tr></table>
 
 - On your own computer: `docs/guides/local-setup.md`.
-- TODO: anything your project does differently, or write "Nothing different".
 - A change reaches the live site through `main`. Never use Vercel's "Promote to Production": use
   Redeploy, and check that the build log shows `MIGRATIONS: verified committed migrations`.
 - **How a change goes live:** A change to the code goes live through a branch and a pull request
@@ -144,7 +143,6 @@ member has tried it on the preview.
 - **How we go back:** To go back to the version before, use **Revert** on the merged pull request on
   GitHub. It opens a new pull request that undoes the change: merge it like any other, so that its
   build runs. A revert leaves the database as it is: a migration that has already run stays.
-- TODO: keep the steps "How a change goes live" and "How we go back" or change them, then delete this line.
 
 - **What does not work yet, or could break:** when nobody adds new time slots in `/admin`, every court says "No free hours" and nobody can book. This happened on 30 December 2026.
 - **What to do about it:** the club manager adds the hours for the next two weeks, every week.
