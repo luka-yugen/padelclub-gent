@@ -9,6 +9,7 @@ import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
 import { courtFacts, formatSlotTime, imageFrom } from '@/lib/format'
 import config from '@/payload.config'
+import { keepHoursOpen } from '@/tasks/book-slot/openHours'
 
 export const dynamic = 'force-dynamic'
 
@@ -41,6 +42,8 @@ export default async function ClinicsPage({ searchParams }: Props) {
   ).docs
   const shown = setting ? clinics.filter((clinic) => clinic.setting === setting) : clinics
 
+  // First make sure that the coming two weeks are open.
+  await keepHoursOpen(payload)
   // The hours that have not started yet, on all courts, earliest first.
   const upcoming = await payload.find({
     collection: 'timeSlots',
