@@ -1,9 +1,7 @@
 # Decision: an integration
 
-Written by: Nore
-
-Whether the site connects to another service, and to which. Its reader comes later, with one
-question: can I change this, and what happens if I do?
+Written by: Nore 
+Checked and updated by: Luna
 
 **How to fill in this file**
 
@@ -74,7 +72,9 @@ laptop: the map shows the marker on the library.
 
 - **We chose:** a map from OpenStreetMap on the contact page.
 - **What we installed, and where its settings are:** nothing to install. The map is an iframe in `src/app/(site)/contact/page.tsx`, with the place in its address (pull request #13).
-- **How we checked that it does what we expected:** we opened the contact page on the live site on a laptop on 15 December 2026: the map loads and shows the marker by the Leie. Not checked on a real phone yet.
+- **How we checked that it does what we expected:** we opened the contact page on the live site on a laptop on 15 December 2026: the map loads and shows the marker by the Leie.
+- Luna checked it on a real phone (toestel, browser) on 30 December 2026: the map loads and shows the marker.
+  
 - **Who took part in the decision:** Nore
 
 ## Why
@@ -109,7 +109,7 @@ privacy page says so. When the service is down, the page still shows the address
 - **Who maintains it:** whoever changes the site's code; only needed when the club moves.
 - **What we give up:** directions on the map itself, and a guarantee that it always works: the map servers run on donations.
 - **How we could leave the service later:** remove the iframe and its link from the contact page, and the sentence from the privacy page.
-- **The personal data that leaves our site, and whether it needs a cookie banner:** the user's internet address and browser details go to OpenStreetMap when the map loads. Our privacy page names the internet address. We added no cookie banner, and have not checked yet whether the map sets cookies.
+- **The personal data that leaves our site, and whether it needs a cookie banner:** the user's internet address and browser details go to OpenStreetMap when the map loads. Our privacy page names the internet address. We added no cookie banner, and checked on 30 December 2026 in Chrome: the map set no cookies.
 - **What happens to our site when the service is down:** the map stays empty; the address is still there as text.
 
 ## Facts read on
