@@ -1,4 +1,5 @@
 # Hand-over
+Written by: Luna (first draft, for the whole team to review)
 
 Everything the next owner of this site needs. Never write a
 password, a secret or a connection string in this file.
@@ -28,9 +29,9 @@ repository must be transferred to the library before that member leaves.
 
 </td></tr></table>
 
-- **Live site:** TODO: its address
-- **Repository:** TODO: its address
-- **Admin screen:** TODO: its address
+- **Live site:** https://padelclub-gent.vercel.app/
+- **Repository:** https://github.com/luka-yugen/padelclub-gent
+- **Admin screen:** https://padelclub-gent.vercel.app/admin
 
 | Service | What it holds | Owner (account name, not the password) |
 | --- | --- | --- |
@@ -100,11 +101,9 @@ Test it before the library announces the site.
 
 </td></tr></table>
 
-1. TODO: the first thing to build next, and what users lose without it
-2. TODO: the next one, and what users lose without it
-
-- **What does not work yet, or could break:** TODO:
-- **What to do about it:** TODO:
+1. Cancelling a booking yourself: today a player cannot see or cancel a booking on the site without the club's help.
+2. A waiting list for full hours: a player who finds an hour booked cannot hear that it came free.
+3. Paying online: players pay at the bar, so the club carries the cost of a no-show.
 
 ## How you will know it works
 
@@ -146,3 +145,6 @@ member has tried it on the preview.
   GitHub. It opens a new pull request that undoes the change: merge it like any other, so that its
   build runs. A revert leaves the database as it is: a migration that has already run stays.
 - TODO: keep the steps "How a change goes live" and "How we go back" or change them, then delete this line.
+
+- **What does not work yet, or could break:** when nobody adds new time slots in `/admin`, every court says "No free hours" and nobody can book. This happened on 30 December 2026.
+- **What to do about it:** the club manager adds the hours for the next two weeks, every week.
