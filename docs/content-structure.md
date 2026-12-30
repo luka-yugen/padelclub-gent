@@ -65,7 +65,7 @@ The collection our transactional task saves into is named in `src/course-check.c
 4. Fill in **Your name** and **Your e-mail address** (made up). **Rackets to rent** is optional. Choose **Book this hour**.
 5. The page says "Booking saved", with the court and the hour.
 
-**Task 2:** Find the courts that suit you (the filter comes for the final hand-in)
+**Task 2:** Find the courts that suit you
 
 1. On the home page, choose **Courts** in the menu.
 2. Choose **Indoor**: only Court 1 and Court 2 are left, and the address ends in `?setting=indoor`.
