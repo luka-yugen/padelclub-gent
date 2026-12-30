@@ -73,7 +73,7 @@ laptop: the map shows the marker on the library.
 - **We chose:** a map from OpenStreetMap on the contact page.
 - **What we installed, and where its settings are:** nothing to install. The map is an iframe in `src/app/(site)/contact/page.tsx`, with the place in its address (pull request #13).
 - **How we checked that it does what we expected:** we opened the contact page on the live site on a laptop on 15 December 2026: the map loads and shows the marker by the Leie.
-- Luna checked it on a real phone (toestel, browser) on 30 December 2026: the map loads and shows the marker.
+- Luna checked it on a real phone (Iphone 13, safari) on 30 December 2026: the map loads and shows the marker.
   
 - **Who took part in the decision:** Nore
 
