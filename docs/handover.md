@@ -81,9 +81,9 @@ developer.
 
 </td></tr></table>
 
-- **Who edits which content in `/admin`:** TODO:
-- **How a new editor gets an account:** TODO:
-- **What needs a developer:** TODO:
+- **Who edits which content in `/admin`:** the club manager keeps the courts, their features, the pages (home, about, contact, privacy) and the site facts (price rule, place, e-mail address) right, and looks up and moves or deletes bookings. Bookings are only made through the form on the site.
+- **How a new editor gets an account:** an existing editor opens Users in `/admin`, creates an account with the new editor's e-mail address and a password, and passes the password on outside the site. The site sends no e-mail, so "Forgot password" does not reach anyone. Delete the account when the person leaves.
+- **What needs a developer:** a new field or collection (with its migration), a new kind of page, other opening hours (`OPENING_HOURS` in `src/tasks/book-slot/openHours.ts`), moving the map on the contact page, and software updates.
 
 ## Left out, and in which order
 
@@ -104,6 +104,8 @@ Test it before the library announces the site.
 1. Cancelling a booking yourself: today a player cannot see or cancel a booking on the site without the club's help.
 2. A waiting list for full hours: a player who finds an hour booked cannot hear that it came free.
 3. Paying online: players pay at the bar, so the club carries the cost of a no-show.
+4. Analytics: Vercel Web Analytics is chosen (`docs/decisions/analytics.md`) but not installed, so page views are not counted.
+5. A retest with someone outside the team, and the release check (`docs/test-report.md`).
 
 ## How you will know it works
 
@@ -117,8 +119,8 @@ before an event, do the reservation task yourself on the live site.
 
 </td></tr></table>
 
-- TODO: what is counted, where it is read, and the number that makes the owner act
-- TODO: a second measure, in the same way
+- Bookings per week, counted in Bookings in `/admin` every Monday. With fewer than 5 in a week, the club manager does the booking task on the live site to see whether it still works.
+- Courts without a free hour in the coming week, read on `/courts` every Monday. With 1 or more courts showing no free hours at all, the manager checks in `/admin` whether that court is really fully booked or its hours are missing.
 
 How to run, change and deploy the site safely:
 
@@ -144,5 +146,5 @@ member has tried it on the preview.
   GitHub. It opens a new pull request that undoes the change: merge it like any other, so that its
   build runs. A revert leaves the database as it is: a migration that has already run stays.
 
-- **What does not work yet, or could break:** when nobody adds new time slots in `/admin`, every court says "No free hours" and nobody can book. This happened on 30 December 2026.
-- **What to do about it:** the club manager adds the hours for the next two weeks, every week.
+- **What does not work yet, or could break:** the site opens the hours 18:00 to 21:00 by itself, two weeks ahead, when someone visits a courts page (`src/tasks/book-slot/openHours.ts`). If that fails, the page still shows the hours that exist and the error is only written to the server log. Before this was built, courts ran out of hours (30 December 2026). A database made from scratch has no courts: add them in `/admin`. Not tested: a screen reader.
+- **What to do about it:** when a court shows no free hours, check Time slots in `/admin` and the logs in Vercel. To close an hour (a tournament, a repair), delete that time slot. It does not come back, unless you delete all the hours of the court's last open day.
