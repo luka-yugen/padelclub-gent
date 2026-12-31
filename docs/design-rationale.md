@@ -63,6 +63,7 @@ Written by: Luka, reviewed and extended by Luna
 | Pending | The button says "Saving your booking…" |
 | Invalid | A message next to the field, what you typed stays |
 | Full | "Someone has just booked this hour. Choose another hour." |
+| Chosen hour gone | Coming from a link to an hour that is booked by now: "The hour you chose is no longer available. Choose another hour." and no hour is chosen |
 | Failed | "Your booking was not saved… Please try again in a minute." |
 | Repeated | Sending the same form twice saves one booking |
 | Saved | "Booking saved", with the court and the hour |
