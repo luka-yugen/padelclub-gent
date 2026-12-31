@@ -60,13 +60,13 @@ The collection our transactional task saves into is named in `src/course-check.c
 **Task 1:** Book a free court for one hour
 
 1. On the home page, choose **Courts** in the menu.
-2. Under Court 1, choose **Book an hour**.
+2. Under Court 1, choose **Book an hour**, or choose one of the **Next free hours** to open the court with that hour already chosen.
 3. Under **Choose an hour**, choose an hour that says Available.
 4. Fill in **Your name** and **Your e-mail address** (made up). **Rackets to rent** is optional. Choose **Book this hour**.
-5. The page says "Booking saved", with the court and the hour.
+5. The page says "Booking saved", with the court, the hour and the price, an **Add to calendar** link and how to cancel by e-mail.
 
 **Task 2:** Find the courts that suit you
 
 1. On the home page, choose **Courts** in the menu.
 2. Choose **Indoor**: only Court 1 and Court 2 are left, and the address ends in `?setting=indoor`.
-3. Open Court 2: it shows the price, its features and its available hours.
+3. Open Court 2: it shows the price, its features and its available hours. Choosing one of the next free hours in the list opens the booking form with that hour chosen.
