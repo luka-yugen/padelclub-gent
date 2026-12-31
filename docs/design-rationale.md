@@ -1,6 +1,6 @@
 # Design rationale
 
-Written by: Luka (for Luna and the team to review)
+Written by: Luka, reviewed and extended by Luna
 
 ## Sketches
 
@@ -20,7 +20,7 @@ Written by: Luka (for Luna and the team to review)
 | ink-soft `#4a6169` | hints such as "(optional)" |
 | link `#0b5fa5` (court blue) | links and the focus ring |
 | mint `#d4f03c` (padel-ball yellow) | offsets, the current menu item |
-| red `#d93a3a` | errors |
+| light red `#fdecec` | background of form errors, always with the word "Error" |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
@@ -29,6 +29,7 @@ Written by: Luka (for Luna and the team to review)
 | link `#0b5fa5` | white | 6.6:1 | WCAG contrast formula |
 | ink `#0e2a33` | ball yellow `#d4f03c` | 11.7:1 | WCAG contrast formula |
 | white | ink `#0e2a33` (button) | 15.0:1 | WCAG contrast formula |
+| ink `#0e2a33` | light red `#fdecec` (error) | 13.1:1 | WCAG contrast formula |
 
 - **Our fonts and sizes:** Barlow Condensed in capitals for headings, Hanken Grotesk at 17 px for text.
 - **Why these colours and fonts fit our users:** the colours come from a padel court (blue turf, yellow ball) and the Leie. The narrow capitals look like the numbers on a court.
@@ -39,6 +40,7 @@ Written by: Luka (for Luna and the team to review)
 | --- | --- | --- |
 | Home | Title, photo, then the courts | Title and photo side by side |
 | A court | "At a glance" first, then the form | "At a glance" on the right of the form |
+| The hours on a court's page | Two hours side by side | Four hours side by side |
 
 ## The principles we applied
 
@@ -47,6 +49,9 @@ Written by: Luka (for Luna and the team to review)
 | Visibility of system status | Every hour says Available or Booked | Booking form |
 | Error prevention | A booked hour cannot be chosen | Booking form |
 | Fitts's law | Hours and buttons are at least 44 px high | Booking form, menu |
+| Not by colour alone | A booked hour also says "Booked" and has a dashed frame | Booking form |
+| Keyboard access | A 3 px blue focus ring and a "Skip to main content" link | Every page |
+| Progressive disclosure | Seven days show first, the rest is behind "Show later days" | Booking form |
 
 ## Forms and feedback
 

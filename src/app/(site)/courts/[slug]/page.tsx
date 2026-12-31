@@ -19,6 +19,7 @@ import { ParentLink } from '@/components/site/ParentLink'
 import { formatPrice, formatSlotDay, formatSlotHour, imageFrom } from '@/lib/format'
 import { membersAreaOn, signedInMember } from '@/lib/membersArea'
 import config from '@/payload.config'
+import { keepHoursOpen } from '@/tasks/book-slot/openHours'
 
 export const dynamic = 'force-dynamic'
 
@@ -47,6 +48,8 @@ export default async function ClinicPage({ params, searchParams }: Props) {
   if (!clinic) notFound()
   const payload = await getPayload({ config })
 
+  // First make sure that the coming two weeks are open.
+  await keepHoursOpen(payload)
   // The clinic's time slots that have not started yet, earliest first. At most the next 100: the
   // later ones appear here as the earlier ones pass.
   const upcoming = await payload.find({

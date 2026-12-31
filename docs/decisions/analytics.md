@@ -26,8 +26,8 @@ many people who open an event's page go on to reserve a seat (requirement R1).
 
 </td></tr></table>
 
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Do we measure how the site is used, and with which tool?
+- **The need or requirement behind it:** the club wants to know how many people who open a court's page go on to book (R1).
 
 ## Options considered
 
@@ -45,8 +45,8 @@ opens an event's page.
 
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No analytics | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No analytics | No data is collected and nothing needs to be maintained. | We cannot see whether anyone opens a court's page. |
+| Vercel Web Analytics | Page views per page, for example how often each court is opened. | Free up to 50,000 events a month; Vercel receives data about each visit. |
 
 ## The decision
 
@@ -63,10 +63,10 @@ the browser's Network tab open, and saw the request named `view` that records a 
 
 </td></tr></table>
 
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** Vercel Web Analytics.
+- **What we installed, and where its settings are:** Not installed yet.
+- **How we checked that it does what we expected:** Not installed yet.
+- **Who took part in the decision:** everyone
 
 ## Why
 
@@ -81,8 +81,8 @@ will answer our question.
 
 </td></tr></table>
 
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** it needs no second account, because our site already runs on Vercel. Vercel's pricing page shows that the free plan includes page views, which fits our limit of free plans only.
+- **What this evidence cannot tell us:** why a visitor leaves without booking.
 
 ## Consequences
 
@@ -96,11 +96,11 @@ leave the tool, we remove the setting and switch Analytics off in Vercel.
 
 </td></tr></table>
 
-- **Its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO: what you cannot learn, and what the free plan leaves out
-- **How we could leave the tool later:** TODO:
-- **The data it collects about our users, and whether it needs a cookie banner:** TODO:
+- **Its cost in money and in time:** no money on the free plan, up to 50,000 events a month; a few minutes to switch it on.
+- **Who maintains it:** the owner of the Vercel account.
+- **What we give up:** we see page views only. The free plan does not count saved bookings, and shows one month of data.
+- **How we could leave the tool later:** remove the setting `NEXT_PUBLIC_ANALYTICS`, switch Analytics off in Vercel, and deploy again.
+- **The data it collects about our users, and whether it needs a cookie banner:** the page, the referring page, the approximate location, and the type of device and browser. Vercel says it uses no cookies, so we add no cookie banner.
 
 ## Facts read on
 
@@ -115,7 +115,8 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| Vercel Web Analytics | https://vercel.com/docs/analytics | 30 December 2026 |
+| Pricing for Web Analytics | https://vercel.com/docs/analytics/limits-and-pricing | 30 December 2026 |
 
 ## Review when
 
@@ -129,4 +130,4 @@ because the free plan cannot answer that.
 
 </td></tr></table>
 
-TODO: when to review it.
+When to review it? When the club wants to know which visitors really book, because the free plan counts page views only.

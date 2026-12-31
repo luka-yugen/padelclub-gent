@@ -9,7 +9,7 @@ The collection our transactional task saves into is named in `src/course-check.c
 | Content | User question | Source | Kept up to date by (a role) | Pages | Status |
 | --- | --- | --- | --- | --- | --- |
 | Courts: indoor or outdoor, price per hour, short text | Which court do I want, and what does it cost? | The club's price list (made up) | Club manager, in /admin | Home, Courts, each court | written |
-| Hours per court, free or booked | When can we play? | Opening hours, one group per hour | Club manager, in /admin, two weeks ahead | Each court | written |
+| Hours per court, free or booked | When can we play? | Opening hours, one group per hour | Opened by the site itself, two weeks ahead; the club manager removes hours in /admin | Each court | written |
 | Features (floodlights, roof...) | Can we play in the evening or in the rain? | What each court has | Club manager, in /admin | Each court, each feature | written |
 | Privacy text | What happens to my name and e-mail? | The fields of the booking form | The team, checked by the manager | Privacy | written |
 
@@ -65,7 +65,7 @@ The collection our transactional task saves into is named in `src/course-check.c
 4. Fill in **Your name** and **Your e-mail address** (made up). **Rackets to rent** is optional. Choose **Book this hour**.
 5. The page says "Booking saved", with the court and the hour.
 
-**Task 2:** Find the courts that suit you (the filter comes for the final hand-in)
+**Task 2:** Find the courts that suit you
 
 1. On the home page, choose **Courts** in the menu.
 2. Choose **Indoor**: only Court 1 and Court 2 are left, and the address ends in `?setting=indoor`.

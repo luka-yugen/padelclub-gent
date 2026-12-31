@@ -14,10 +14,10 @@ import { Notice } from '@/components/site/Notice'
 import { PageTitle } from '@/components/site/PageTitle'
 import { TrackStep } from '@/components/site/TrackStep'
 import { BOOKING_CONFIRMATION } from '@/content/campus-cycle'
-import { formatSlotTime } from '@/lib/format'
+import { formatPrice, formatSlotTime } from '@/lib/format'
 import { membersAreaOn, signedInMember } from '@/lib/membersArea'
 import config from '@/payload.config'
-import { bookingIdFromRef } from '@/tasks/book-slot/receipt'
+import { bookingIdFromRef, bookingRef } from '@/tasks/book-slot/receipt'
 
 export const dynamic = 'force-dynamic'
 
@@ -95,6 +95,12 @@ export default async function BookedPage({ params, searchParams }: Props) {
             <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{clinic.name}</dd>
             <dt className="text-ink-soft">Time</dt>
             <dd className="font-semibold">{formatSlotTime(slot.startsAt)}</dd>
+            {clinic.pricePerHour != null && (
+              <>
+                <dt className="text-ink-soft">Price</dt>
+                <dd className="font-semibold">{formatPrice(clinic.pricePerHour)} for the court, to pay at the bar</dd>
+              </>
+            )}
             {booking?.rackets && (
               <>
                 <dt className="text-ink-soft">Rackets</dt>
@@ -108,7 +114,20 @@ export default async function BookedPage({ params, searchParams }: Props) {
               </>
             )}
           </dl>
+          {/* A plain link, not next/link: it downloads a file (booked/calendar/route.ts). */}
+          <a href={`/courts/${clinic.slug}/booked/calendar?ref=${bookingRef(booking!.id)}`} className="inline-flex min-h-11 w-fit items-center font-semibold">
+            Add to calendar
+          </a>
         </section>
+        {facts.email && (
+          <section aria-labelledby="cancel" className="grid gap-2">
+            <h2 id="cancel" className="text-xl">Can&apos;t make it?</h2>
+            <p>
+              E-mail <a href={`mailto:${facts.email}`}>{facts.email}</a> with your court and hour. The club then frees the
+              hour, so someone else can play.
+            </p>
+          </section>
+        )}
         <div className="flex flex-wrap gap-3">
           <ButtonLink href={`/courts/${clinic.slug}`} variant="secondary">Back to the court</ButtonLink>
           <ButtonLink href="/" variant="quiet">Home</ButtonLink>

@@ -1,4 +1,5 @@
 # Hand-over
+Written by: Luna (first draft, for the whole team to review)
 
 Everything the next owner of this site needs. Never write a
 password, a secret or a connection string in this file.
@@ -28,16 +29,16 @@ repository must be transferred to the library before that member leaves.
 
 </td></tr></table>
 
-- **Live site:** TODO: its address
-- **Repository:** TODO: its address
-- **Admin screen:** TODO: its address
+- **Live site:** https://padelclub-gent.vercel.app/
+- **Repository:** https://github.com/luka-yugen/padelclub-gent
+- **Admin screen:** https://padelclub-gent.vercel.app/admin
 
 | Service | What it holds | Owner (account name, not the password) |
 | --- | --- | --- |
-| GitHub | the code | TODO: |
-| Vercel | the live site and its settings | TODO: |
-| Neon | the database (connected through Vercel) | TODO: |
-| Vercel Blob | the images | TODO: |
+| GitHub | the code |Luka|
+| Vercel | the live site and its settings |Luka|
+| Neon | the database (connected through Vercel) |Luka|
+| Vercel Blob | the images |Luka|
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -61,14 +62,14 @@ without help.
 
 </td></tr></table>
 
-| Responsibility | Owner (a role) | Who can log in | Last tested |
-| --- | --- | --- | --- |
-| Content | TODO: | TODO: | TODO: |
-| Access | TODO: | TODO: | TODO: |
-| Updates | TODO: | TODO: | TODO: |
-| Monitoring | TODO: | TODO: | TODO: |
-| Backup and restore | TODO: | TODO: | TODO: |
-| Ownership | TODO: | TODO: | TODO: |
+| Responsibility | Owner (a role) | Who can log in |
+| --- | --- | --- |
+| Content |Luna|everyone|
+| Access |Youssef|everyone|
+| Updates |Nore|everyone|
+| Monitoring |Driss|everyone|
+| Backup and restore |Maxim|everyone|
+| Ownership |Luka|everyone|
 
 <table width="100%"><tr></tr><tr><td>
 
@@ -80,9 +81,9 @@ developer.
 
 </td></tr></table>
 
-- **Who edits which content in `/admin`:** TODO:
-- **How a new editor gets an account:** TODO:
-- **What needs a developer:** TODO:
+- **Who edits which content in `/admin`:** the club manager keeps the courts, their features, the pages (home, about, contact, privacy) and the site facts (price rule, place, e-mail address) right, and looks up and moves or deletes bookings. Bookings are only made through the form on the site.
+- **How a new editor gets an account:** an existing editor opens Users in `/admin`, creates an account with the new editor's e-mail address and a password, and passes the password on outside the site. The site sends no e-mail, so "Forgot password" does not reach anyone. Delete the account when the person leaves.
+- **What needs a developer:** a new field or collection (with its migration), a new kind of page, other opening hours (`OPENING_HOURS` in `src/tasks/book-slot/openHours.ts`), moving the map on the contact page, and software updates.
 
 ## Left out, and in which order
 
@@ -100,11 +101,11 @@ Test it before the library announces the site.
 
 </td></tr></table>
 
-1. TODO: the first thing to build next, and what users lose without it
-2. TODO: the next one, and what users lose without it
-
-- **What does not work yet, or could break:** TODO:
-- **What to do about it:** TODO:
+1. Cancelling a booking yourself: today a player cannot see or cancel a booking on the site without the club's help.
+2. A waiting list for full hours: a player who finds an hour booked cannot hear that it came free.
+3. Paying online: players pay at the bar, so the club carries the cost of a no-show.
+4. Analytics: Vercel Web Analytics is chosen (`docs/decisions/analytics.md`) but not installed, so page views are not counted.
+5. A retest with someone outside the team, and the release check (`docs/test-report.md`).
 
 ## How you will know it works
 
@@ -118,8 +119,8 @@ before an event, do the reservation task yourself on the live site.
 
 </td></tr></table>
 
-- TODO: what is counted, where it is read, and the number that makes the owner act
-- TODO: a second measure, in the same way
+- Bookings per week, counted in Bookings in `/admin` every Monday. With fewer than 5 in a week, the club manager does the booking task on the live site to see whether it still works.
+- Courts without a free hour in the coming week, read on `/courts` every Monday. With 1 or more courts showing no free hours at all, the manager checks in `/admin` whether that court is really fully booked or its hours are missing.
 
 How to run, change and deploy the site safely:
 
@@ -136,7 +137,6 @@ member has tried it on the preview.
 </td></tr></table>
 
 - On your own computer: `docs/guides/local-setup.md`.
-- TODO: anything your project does differently, or write "Nothing different".
 - A change reaches the live site through `main`. Never use Vercel's "Promote to Production": use
   Redeploy, and check that the build log shows `MIGRATIONS: verified committed migrations`.
 - **How a change goes live:** A change to the code goes live through a branch and a pull request
@@ -145,4 +145,6 @@ member has tried it on the preview.
 - **How we go back:** To go back to the version before, use **Revert** on the merged pull request on
   GitHub. It opens a new pull request that undoes the change: merge it like any other, so that its
   build runs. A revert leaves the database as it is: a migration that has already run stays.
-- TODO: keep the steps "How a change goes live" and "How we go back" or change them, then delete this line.
+
+- **What does not work yet, or could break:** the site opens the hours 18:00 to 21:00 by itself, two weeks ahead, when someone visits a courts page (`src/tasks/book-slot/openHours.ts`). If that fails, the page still shows the hours that exist and the error is only written to the server log. Before this was built, courts ran out of hours (30 December 2026). A database made from scratch has no courts: add them in `/admin`. Not tested: a screen reader.
+- **What to do about it:** when a court shows no free hours, check Time slots in `/admin` and the logs in Vercel. To close an hour (a tournament, a repair), delete that time slot. It does not come back, unless you delete all the hours of the court's last open day.
