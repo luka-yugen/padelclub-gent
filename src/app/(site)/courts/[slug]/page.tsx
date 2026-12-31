@@ -27,7 +27,7 @@ export const dynamic = 'force-dynamic'
 // in /admin and put its file name here.
 const CLINIC_IMAGE = 'padel-rackets'
 
-type Props = { params: Promise<{ slug: string }> }
+type Props = { params: Promise<{ slug: string }>; searchParams?: Promise<{ hour?: string | string[] }> }
 
 // cache(): the page and its browser-tab title ask for the same record once per visit.
 const findClinic = cache(async (slug: string) => {
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: clinic.name, description: clinic.summary }
 }
 
-export default async function ClinicPage({ params }: Props) {
+export default async function ClinicPage({ params, searchParams }: Props) {
   const clinic = await findClinic((await params).slug)
   // No clinic with this slug: the "not found" page, which explains and offers a way on.
   if (!clinic) notFound()
@@ -84,6 +84,11 @@ export default async function ClinicPage({ params }: Props) {
     hour: formatSlotHour(slot.startsAt),
     placesLeft: Math.max(0, slot.places - (taken.get(slot.id) ?? 0)),
   }))
+  // The courts page links each free hour as ?hour=<slot id>: that hour starts chosen in the form, but only
+  // while it is still free. Anything else in the address chooses nothing.
+  const asked = (await searchParams)?.hour
+  const hour = typeof asked === 'string' ? asked : undefined
+  const chosen = slots.find((slot) => String(slot.id) === hour && slot.placesLeft > 0)
   const allFull = slots.length > 0 && slots.every((slot) => slot.placesLeft === 0)
 
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: CLINIC_IMAGE } }, limit: 1 })).docs[0]
@@ -165,9 +170,14 @@ export default async function ClinicPage({ params }: Props) {
             ) : (
               // The time slots are shown inside the form, by SlotPicker (src/components/site/SlotPicker.tsx).
               // requestId: a new random code for each form, so the same form sent twice saves one booking.
+              // key: another ?hour= starts a new form, so its hour is the one that is chosen.
               <BookingForm
+                key={hour}
                 clinic={clinic.slug}
                 slots={slots}
+                chosenHour={chosen && String(chosen.id)}
+                hourGone={hour !== undefined && !chosen}
+                price={clinic.pricePerHour == null ? undefined : formatPrice(clinic.pricePerHour)}
                 requestId={randomUUID()}
                 member={member && { name: member.name ?? '', email: member.email }}
               />

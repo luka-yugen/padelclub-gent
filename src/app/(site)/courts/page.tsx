@@ -143,7 +143,15 @@ export default async function ClinicsPage({ searchParams }: Props) {
                       <p className="font-semibold">Next free hours</p>
                       <ul>
                         {nextFreeHours(clinic.id).map((slot) => (
-                          <li key={slot.id}>{formatSlotTime(slot.startsAt)}</li>
+                          <li key={slot.id}>
+                            {/* Opens the court's booking form with this hour already chosen. */}
+                            <Link
+                              href={`/courts/${clinic.slug}?hour=${slot.id}#book`}
+                              className="inline-flex min-h-11 items-center"
+                            >
+                              {formatSlotTime(slot.startsAt)}
+                            </Link>
+                          </li>
                         ))}
                       </ul>
                     </div>

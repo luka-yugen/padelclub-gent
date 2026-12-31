@@ -41,6 +41,12 @@ type BookingFormProps = {
   // name ('' when their account has none) and their e-mail address, and nothing else. null when the
   // area is off or nobody is logged in, and then the form is the ordinary one.
   member?: { name: string; email: string } | null
+  // The hour the player chose on the courts page (a slot's id), when it is still free.
+  chosenHour?: string
+  // The player came for an hour that is no longer free, so none is chosen.
+  hourGone?: boolean
+  // The court's price for an hour, in words ("EUR 32"). Left out when the court has none.
+  price?: string
 }
 
 const EMPTY: BookingValues = { timeSlot: '', name: '', email: '', note: '' }
@@ -73,7 +79,7 @@ async function sendBooking(previous: BookingResult | null, formData: FormData): 
 }
 
 export function BookingForm(props: BookingFormProps) {
-  const { clinic, slots, requestId, member } = props
+  const { clinic, slots, requestId, member, chosenHour = '', hourGone, price } = props
   // state: null at first, then the answer of the last send (only failures come back: a saved booking
   // opens the confirmation page instead).
   const [state, formAction] = useActionState(sendBooking, null)
@@ -81,7 +87,7 @@ export function BookingForm(props: BookingFormProps) {
   // A member who is logged in starts with their own name and e-mail address filled in, and can still
   // change them; without a name on their account the name field stays empty (never the e-mail address).
   // After a send that did not save, what they really typed comes back instead.
-  const values = failed?.values ?? (member ? { ...EMPTY, name: member.name, email: member.email } : EMPTY)
+  const values = failed?.values ?? { ...EMPTY, timeSlot: chosenHour, ...(member && { name: member.name, email: member.email }) }
   const errors: Partial<Record<BookingField, string>> = failed?.errors ?? {}
 
   // The hour the player chose, repeated above the button: on a phone the hours are out of sight by then
@@ -122,6 +128,12 @@ export function BookingForm(props: BookingFormProps) {
         {/* Not shown: which clinic this is, and the form's random code. */}
         <input type="hidden" name="clinic" value={clinic} />
         <input type="hidden" name="requestId" value={requestId} />
+
+        {hourGone && !failed && (
+          <Notice tone="warning" label="Please note">
+            <p>The hour you chose is no longer available. Choose another hour.</p>
+          </Notice>
+        )}
 
         <SlotPicker slots={slots} selected={values.timeSlot} error={errors.timeSlot} onChoose={setChosenId} />
 
@@ -182,9 +194,12 @@ export function BookingForm(props: BookingFormProps) {
         </Notice>
 
         {chosenSlot && (
-          <p className="font-semibold">
-            Your hour: {chosenSlot.day}, {chosenSlot.hour}
-          </p>
+          <div>
+            <p className="font-semibold">
+              Your hour: {chosenSlot.day}, {chosenSlot.hour}
+            </p>
+            {price && <p>{price} for the court. You pay at the bar.</p>}
+          </div>
         )}
 
         <BookingSubmitButton />
